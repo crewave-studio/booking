@@ -131,6 +131,8 @@
   .weekly { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; }
   .wthumbs { position: relative; width: 74px; height: 80px; flex-shrink: 0; }
   .wthumbs img { position: absolute; width: 58px; height: 72px; object-fit: cover; object-position: top; border-radius: 8px; border: 1.5px solid #fff; box-shadow: 0 3px 8px rgba(120,50,0,.25); }
+  .wph { position: absolute; left: 8px; top: 4px; width: 58px; height: 72px; border-radius: 8px; border: 1.5px solid #fff; background: linear-gradient(110deg, rgba(255,255,255,.35) 30%, rgba(255,255,255,.6) 50%, rgba(255,255,255,.35) 70%); background-size: 200% 100%; animation: cwShine 1.4s linear infinite; transform: rotate(-4deg); }
+  @keyframes cwShine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
   .wthumbs img:first-child { left: 8px; top: 4px; transform: rotate(-4deg); z-index: 1; }
   .wthumbs img:nth-child(2) { left: 16px; top: 0; transform: rotate(5deg); z-index: 2; }
 
@@ -264,7 +266,7 @@
       ['book', 'cal', 'BOOK<br>CLASS', true], ['mine', 'list', 'MY<br>BOOKINGS'], ['buy', 'ticket', 'BUY<br>TICKETS'], ['promo', 'tag', 'PROMO-<br>TION'],
       ['timetable', 'table', 'TIME-<br>TABLE'], ['teachers', 'user', 'TEACH-<br>ERS'], ['history', 'hist', 'HISTORY'], ['location', 'pin', 'LOCA-<br>TION']
     ];
-    var ws = d.schedule;
+    var ws = d.schedule, wimg = ws && ws.images && ws.images[0];
     return '' +
       '<div class="top"><div class="logo"><b>CREWAVE</b><small>STUDIO</small></div>' +
       '<button class="iconbtn" data-go="member" aria-label="My member card">' + svg('user', '#fff', 24) + '</button></div>' +
@@ -279,10 +281,10 @@
       '<nav class="grid" aria-label="Menu">' + tiles.map(function (t) {
         return '<button class="tile' + (t[3] ? ' main' : '') + '" data-go="' + t[0] + '">' + svg(t[1], t[3] ? '#F14A03' : '#fff', 30) + '<span>' + t[2] + '</span></button>';
       }).join('') + '</nav>' +
-      (ws && ws.images && ws.images.length ? '<button class="glass pad weekly" data-go="schedule" aria-label="Weekly schedule">' +
-        '<span class="wthumbs">' + ws.images.slice(0, 1).map(function (im) { return '<img alt="" src="' + esc(im.url) + '">'; }).join('') + '</span>' +
+      '<button class="glass pad weekly" data-go="schedule" aria-label="Weekly schedule">' +
+        '<span class="wthumbs">' + (wimg ? '<img alt="" src="' + esc(thumb(wimg.url, 240)) + '">' : '<i class="wph"></i>') + '</span>' +
         '<span style="flex:1;display:flex;flex-direction:column;gap:3px;text-align:left"><span class="display" style="font-weight:700;font-size:14px">WEEKLY SCHEDULE</span>' +
-        '<span style="font-size:13px;font-weight:500">' + esc(ws.week || 'This week') + '</span><span style="font-size:12px">Tap to see all classes · ดูตารางเรียน</span></span>' + svg('arrow', '#fff', 26) + '</button>' : '') +
+        '<span style="font-size:13px;font-weight:500">' + esc((ws && ws.week) || 'This week') + '</span><span style="font-size:12px">Tap to see all classes · ดูตารางเรียน</span></span>' + svg('arrow', '#fff', 26) + '</button>' +
       '<button class="glass pad" style="text-align:left;width:100%" data-chat="I want to apply for the CREWAVE audition"><div class="display" style="font-weight:700;font-size:14px">APPLY NOW FOR AUDITION</div><div style="font-size:13px">CREWAVE Entertainment trainee audition · สมัครออดิชั่น</div></button>' +
       '<section style="display:flex;flex-direction:column;gap:10px;padding:4px 4px 0"><span class="display" style="font-weight:700;font-size:14px;color:#fff">FOLLOW US</span>' +
         '<div class="social"><button data-open="ig" aria-label="Instagram">' + svg('ig', '#F4DBB2', 22) + '</button><button data-open="tiktok" aria-label="TikTok">' + svg('tiktok', '#F4DBB2', 22) + '</button><button data-open="yt" aria-label="YouTube">' + svg('yt', '#F4DBB2', 22) + '</button><button data-open="line" aria-label="LINE">' + svg('chat', '#F4DBB2', 22) + '</button><span style="font-size:13px;font-weight:500">@crewave_studio</span></div>' +
@@ -379,11 +381,12 @@
       '<button class="btn dark" data-chat="I want to book a private lesson">ASK ON LINE CHAT</button></section>';
   }
 
+  function thumb(u, w) { return String(u).replace(/sz=w\d+/, 'sz=w' + w); }
   function viewSchedule(d) {
     var ws = d.schedule || {};
     var im = (ws.images || [])[0];
     return '<div class="top"><button class="back" data-go="home">' + svg('back', '#fff', 22) + 'HOME</button><span class="wk">' + esc(ws.week || '') + '</span></div>' +
-      (im ? '<figure class="poster"><img alt="Weekly schedule" src="' + esc(im.url) + '"></figure>'
+      (im ? '<figure class="poster"><img alt="Weekly schedule" src="' + esc(im.url) + '" style="background:url(' + esc(thumb(im.url, 240)) + ') center/cover"></figure>'
           : '<section class="glass pad">The new schedule comes out every Wednesday. · ตารางใหม่ทุกวันพุธค่ะ</section>') +
       '<div class="pbar"><button class="btn" data-go="book">BOOK CLASS · จองคลาส</button></div>';
   }
@@ -491,7 +494,7 @@
   function prefetch() {
     if (prefetched) return; prefetched = true;
     TEACHERS.forEach(function (t) { var im = new Image(); im.src = t.photo; });
-    if (state.data && state.data.schedule) (state.data.schedule.images || []).forEach(function (x) { var im = new Image(); im.src = x.url; });
+    if (state.data && state.data.schedule) (state.data.schedule.images || []).forEach(function (x) { var a = new Image(); a.src = thumb(x.url, 240); var b = new Image(); b.src = x.url; });
     if (state.data && state.data.linked && !state.hist) api('history').then(function (j) { if (j.ok) { state.hist = j; if (state.view === 'history') render(); } }).catch(function () {});
   }
   function refresh() { return api('me').then(function (j) { syncing(false); if (j.ok) { state.data = j; if (j.linked) saveCache(j); render(); prefetch(); } else toast(MSG[j.error] || j.error); }); }
