@@ -77,6 +77,30 @@
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2B2B2B; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; display: none; max-width: 90%; text-align: center; z-index: 6; }
   .toast.on { display: block; }
   ul.tight { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+
+  /* teacher photos */
+  .tphoto { position: relative; width: 92px; height: 92px; flex-shrink: 0; border-radius: 16px; overflow: hidden; background: linear-gradient(#FFECD6, #FFCCA0); border: 1.5px solid #fff; box-shadow: 0 3px 8px rgba(120,50,0,.18); }
+  .card.tcard { border: 1.5px solid rgba(255,255,255,.85); }
+  .tphoto img { position: absolute; max-width: none; height: auto; }
+  /* subtle depth */
+  .glass, .tile, .iconbtn { background: linear-gradient(170deg, rgba(255,255,255,.36), rgba(255,255,255,.2)); box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -2px 6px rgba(200,80,0,.12), 0 4px 12px rgba(160,60,0,.16); }
+  .tile.main { background: #fff; box-shadow: inset 0 -2px 6px rgba(96,57,19,.08), 0 4px 12px rgba(160,60,0,.2); }
+  .card { box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(120,50,0,.16); }
+  .next, .social button { box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 3px 8px rgba(60,25,0,.25); }
+  .btn { box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 8px rgba(200,60,0,.28); }
+  .btn.ghost { box-shadow: none; }
+
+  /* unified glass look (no brown borders) */
+  .card, .card.tcard { background: linear-gradient(170deg, rgba(255,255,255,.42), rgba(255,255,255,.26)); border: 1.5px solid rgba(255,255,255,.7); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -2px 6px rgba(200,80,0,.12), 0 4px 12px rgba(160,60,0,.16); }
+  .card.closed { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.45); color: #5E4630; box-shadow: none; }
+  .item { background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.6); }
+  .tab { border: 1.5px solid rgba(255,255,255,.7); background: linear-gradient(170deg, rgba(255,255,255,.42), rgba(255,255,255,.24)); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 3px 8px rgba(160,60,0,.14); }
+  .tab[aria-pressed="true"] { background: var(--brown); color: var(--cream); border-color: var(--brown); }
+  .btn.ghost { background: rgba(255,255,255,.55); color: var(--brown); border: 1.5px solid rgba(255,255,255,.85); box-shadow: 0 2px 6px rgba(160,60,0,.12); }
+  .note { background: rgba(255,255,255,.45); }
+  input[type=text] { border: 1.5px solid rgba(255,255,255,.9); box-shadow: inset 0 1px 3px rgba(96,57,19,.12); }
+  .sheet .box { border: 1.5px solid rgba(96,57,19,.15); background: #fff; }
+  .sheet .btn.ghost { background: #fff; border: 1.5px solid rgba(96,57,19,.2); }
 </style>
 </head>
 <body>
@@ -110,10 +134,10 @@
     { name: 'Promotion C', tickets: 12, extra: '10 + 2 bonus', price: 4000, normal: 4800, valid: '2 months', code: 'C', save: 'SAVE 16%' }
   ];
   var TEACHERS = [
-    { name: 'DOS', type: 'Dance', classes: 'Choreo Class (Sat) · Core Class (Sun) · Private lesson' },
-    { name: 'IYA', type: 'Dance', classes: 'Girls Hiphop (Sat) · Private lesson' },
-    { name: 'PIN', type: 'Dance', classes: 'Cover Dance (Sun) · Private lesson' },
-    { name: 'KEVIN', type: 'Vocal', classes: 'Ploi Joy · Cover Vocal (Sat, Sun) · Private lesson' }
+    { name: 'DOS', photo: 'img/teachers/dos.png', pw: 141, pl: -30, pt: -11, type: 'Dance', classes: 'Choreo Class (Sat) · Core Class (Sun) · Private lesson' },
+    { name: 'IYA', photo: 'img/teachers/iya.png', pw: 107, pl: 4, pt: 3, type: 'Dance', classes: 'Girls Hiphop (Sat) · Private lesson' },
+    { name: 'PIN', photo: 'img/teachers/pin.png', pw: 115, pl: -18, pt: 0, type: 'Dance', classes: 'Cover Dance (Sun) · Private lesson' },
+    { name: 'KEVIN', photo: 'img/teachers/kevin.png', pw: 130, pl: -25, pt: -1, type: 'Vocal', classes: 'Ploi Joy · Cover Vocal (Sat, Sun) · Private lesson' }
   ];
 
   var MSG = {
@@ -300,7 +324,8 @@
 
   function viewTeachers() {
     return header('TEACHERS') + TEACHERS.map(function (t) {
-      return '<section class="card"><div class="row"><span class="title">K.' + t.name + '</span><span class="pill">' + t.type + '</span></div><span class="meta">' + esc(t.classes) + '</span></section>';
+      return '<section class="card tcard" style="flex-direction:row;align-items:center;gap:14px"><div class="tphoto"><img alt="K.' + t.name + '" src="' + t.photo + '" style="left:' + t.pl + 'px;top:' + t.pt + 'px;width:' + t.pw + 'px"></div>' +
+        '<div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="row"><span class="title" style="font-size:16px">K.' + t.name + '</span><span class="pill">' + t.type + '</span></div><span class="meta">' + esc(t.classes) + '</span></div></section>';
     }).join('') +
       '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span class="display" style="font-weight:700;font-size:14px">PRIVATE LESSON</span><span style="font-size:14px">1:1 lesson · 60 min · 5 tickets. Ask us for the teacher\'s free time.<br>เรียนตัวต่อตัว 60 นาที ใช้ 5 ตั๋ว</span>' +
       '<button class="btn dark" data-chat="I want to book a private lesson">ASK ON LINE CHAT</button></section>';
