@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CREWAVE STUDIO · Book a class</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Prompt:wght@400;500&display=swap">
+<style>
+  :root { --cream: #F4DBB2; --card: #FFF6E6; --brown: #603913; --muted: #6E5338; --line: #B9A07F; --orange: #F14A03; --closed: #EBD3AC; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--brown); font-family: 'Prompt', system-ui, sans-serif; font-size: 15px; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 16px 16px 40px; display: flex; flex-direction: column; gap: 14px; }
+  .display { font-family: 'Unbounded', sans-serif; }
+  .bal { background: var(--brown); color: var(--cream); border-radius: 16px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; }
+  .bal small { display: block; font-size: 12px; opacity: .9; margin-top: 4px; }
+  .bal .num { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 40px; color: #fff; line-height: 1; }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+  .tab { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 2px solid var(--brown); background: transparent; color: var(--brown); font: 600 13px 'Unbounded', sans-serif; }
+  .tab[aria-pressed="true"] { background: var(--brown); color: var(--cream); }
+  .card { border: 2px solid var(--brown); border-radius: 16px; padding: 14px 16px; background: var(--card); display: flex; flex-direction: column; gap: 8px; }
+  .card.closed { border-color: var(--line); background: var(--closed); color: #5E4630; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .title { font: 600 14px 'Unbounded', sans-serif; }
+  .pill { font-size: 12px; font-weight: 500; background: var(--brown); color: var(--cream); padding: 3px 9px; border-radius: 10px; white-space: nowrap; }
+  .closed .pill { background: transparent; color: #5E4630; padding: 0; }
+  .meta { font-size: 13px; }
+  .btn { min-height: 46px; border: 0; border-radius: 12px; background: var(--orange); color: #fff; font: 700 14px 'Unbounded', sans-serif; width: 100%; }
+  .btn.ghost { background: transparent; color: var(--brown); border: 2px solid var(--brown); }
+  .btn:disabled { opacity: .55; }
+  .note { min-height: 40px; border-radius: 12px; background: #DCC6A3; color: #4A3520; font-size: 13px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 10px; }
+  .mine { background: #E8F1E0; color: #2F4A1E; }
+  .names { font-size: 12px; color: var(--muted); }
+  .foot { font-size: 12px; text-align: center; color: var(--muted); }
+  .center { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  input[type=text] { min-height: 48px; border-radius: 12px; border: 2px solid var(--brown); background: #fff; padding: 0 14px; font: 16px 'Prompt', sans-serif; color: #2B2B2B; width: 100%; }
+  label { font-size: 14px; font-weight: 500; }
+  .err { color: #8A1C00; font-size: 13px; }
+  .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; align-items: flex-end; justify-content: center; }
+  .sheet-bg.on { display: flex; }
+  .sheet { background: var(--card); width: 100%; max-width: 480px; border-radius: 20px 20px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .sheet .box { border: 2px solid var(--brown); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2B2B2B; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; display: none; max-width: 90%; text-align: center; }
+  .toast.on { display: block; }
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <div class="center"><p class="display" style="text-align:center">Loading…</p></div>
+</main>
+<div class="sheet-bg" id="sheetBg" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+  var CFG = window.CW_CONFIG || {};
+  var state = { data: null, day: null, busy: false };
+  var $ = function (id) { return document.getElementById(id); };
+
+  var MSG = {
+    CLOSED: 'Booking is closed (2 hours before class).\nปิดรับจอง/ยกเลิกแล้ว (ก่อนเริ่มคลาส 2 ชั่วโมง)',
+    FULL: 'This class is full.\nคลาสนี้เต็มแล้วค่ะ',
+    NOT_ENOUGH: 'Not enough tickets. Please contact the studio.\nตั๋วไม่พอ กรุณาติดต่อสตูดิโอค่ะ',
+    ALREADY: 'You already booked this class.\nคุณจองคลาสนี้แล้วค่ะ',
+    NOT_BOOKED: 'This booking was not found.\nไม่พบการจองนี้ค่ะ',
+    NICK_NOT_FOUND: 'We could not find this nickname. Please check the spelling or ask the studio.\nไม่พบชื่อเล่นนี้ กรุณาตรวจสอบหรือติดต่อสตูดิโอค่ะ',
+    NICK_DUPLICATE: 'More than one student has this nickname. Please ask the studio to link your account.\nมีชื่อเล่นนี้มากกว่า 1 คน กรุณาติดต่อสตูดิโอค่ะ',
+    NICK_TAKEN: 'This nickname is already linked to another LINE account. Please ask the studio.\nชื่อเล่นนี้เชื่อมกับ LINE อื่นแล้ว กรุณาติดต่อสตูดิโอค่ะ',
+    EMPTY: 'Please type your nickname.\nกรุณาพิมพ์ชื่อเล่นค่ะ',
+    CLASS_NOT_FOUND: 'This class is no longer available.\nไม่พบคลาสนี้แล้วค่ะ'
+  };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 3500); }
+  function plural(n) { return n + (n > 1 ? ' tickets' : ' ticket'); }
+
+  function api(action, extra) {
+    var q = new URLSearchParams(Object.assign({ action: action, idToken: liff.getIDToken() || '' }, extra || {}));
+    return fetch(CFG.api + '?' + q.toString()).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok && j.error === 'LOGIN_EXPIRED') { liff.logout(); liff.login(); throw new Error('relogin'); }
+      return j;
+    });
+  }
+
+  function renderLink(err) {
+    $('app').innerHTML =
+      '<div class="center">' +
+      '<h1 class="display" style="font-size:20px;margin:0">Welcome to CREWAVE</h1>' +
+      '<p style="margin:0">First time only: type the nickname you use at the studio.<br>ครั้งแรกเท่านั้น: พิมพ์ชื่อเล่นที่ใช้ที่สตูดิโอค่ะ</p>' +
+      '<label for="nick">Nickname · ชื่อเล่น</label>' +
+      '<input id="nick" type="text" autocomplete="nickname" autocapitalize="off">' +
+      (err ? '<p class="err" style="white-space:pre-line">' + esc(MSG[err] || err) + '</p>' : '') +
+      '<button class="btn" id="linkBtn">CONTINUE</button>' +
+      '</div>';
+    $('linkBtn').onclick = function () {
+      var b = this; b.disabled = true;
+      api('link', { nickname: $('nick').value }).then(function (j) {
+        if (!j.ok) { renderLink(j.error); return; }
+        state.data = j; render();
+      }).catch(function () { b.disabled = false; });
+    };
+  }
+
+  function render() {
+    var d = state.data;
+    if (!d.linked) { renderLink(d.error); return; }
+    var days = [];
+    d.classes.forEach(function (c) { if (days.indexOf(c.date) < 0) days.push(c.date); });
+    if (!state.day || days.indexOf(state.day) < 0) state.day = days[0];
+    var html = '';
+    html += '<section class="bal" aria-label="Your tickets"><div><div>Hi ' + esc(d.nickname) + ' · ตั๋วคงเหลือ</div>' +
+      (d.expiry ? '<small>Expires ' + esc(d.expiry) + '</small>' : '') + '</div>' +
+      '<div style="display:flex;align-items:baseline;gap:6px"><span class="num">' + esc(d.tickets) + '</span><span>tickets</span></div></section>';
+    if (!days.length) {
+      html += '<p class="foot">No classes in the next few days. · ยังไม่มีคลาสในช่วงนี้ค่ะ</p>';
+    } else {
+      html += '<div class="tabs" role="tablist">' + days.map(function (day) {
+        var c = d.classes.filter(function (x) { return x.date === day; })[0];
+        return '<button class="tab" role="tab" aria-pressed="' + (day === state.day) + '" data-day="' + day + '">' + esc(c.day.toUpperCase()) + '</button>';
+      }).join('') + '</div>';
+      d.classes.filter(function (c) { return c.date === state.day; }).forEach(function (c) {
+        var full = c.booked >= c.cap;
+        html += '<article class="card' + (c.closed && !c.mine ? ' closed' : '') + '">' +
+          '<div class="row"><span class="title">' + esc(c.start) + ' ' + esc(c.title) + '</span><span class="pill">' + plural(c.tickets).toUpperCase() + '</span></div>' +
+          '<span class="meta">K.' + esc(c.teacher) + ' · ' + esc(c.start) + ' - ' + esc(c.end) + ' · ' + c.booked + ' / ' + c.cap + ' booked</span>' +
+          (c.names && c.names.length ? '<span class="names">' + esc(c.names.join(', ')) + '</span>' : '');
+        if (c.mine) {
+          html += '<div class="note mine">Booked · จองแล้ว' + (c.closed ? '' : ' · cancel until ' + esc(c.cutoff)) + '</div>';
+          if (!c.closed) html += '<button class="btn ghost" data-cancel="' + esc(c.key) + '">CANCEL</button>';
+        } else if (c.closed) {
+          html += '<div class="note">Closed · booking ends 2 hours before</div>';
+        } else if (full) {
+          html += '<div class="note">Full · คลาสเต็ม</div>';
+        } else {
+          html += '<button class="btn" data-book="' + esc(c.key) + '">BOOK</button>';
+        }
+        html += '</article>';
+      });
+    }
+    html += '<p class="foot">Booking and cancelling close 2 hours before class.<br>จองและยกเลิกได้ถึง 2 ชั่วโมงก่อนเริ่มคลาส</p>';
+    $('app').innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-day]'), function (b) { b.onclick = function () { state.day = b.getAttribute('data-day'); render(); }; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-book]'), function (b) { b.onclick = function () { openSheet(b.getAttribute('data-book'), 'book'); }; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cancel]'), function (b) { b.onclick = function () { openSheet(b.getAttribute('data-cancel'), 'cancel'); }; });
+  }
+
+  function openSheet(key, mode) {
+    var d = state.data, c = d.classes.filter(function (x) { return x.key === key; })[0];
+    var after = mode === 'book' ? d.tickets - c.tickets : d.tickets + c.tickets;
+    $('sheet').innerHTML =
+      '<h2 class="display" id="sheetTitle" style="font-size:18px;margin:0">' + (mode === 'book' ? 'Book this class?' : 'Cancel this booking?') + '</h2>' +
+      '<div><div style="font-weight:500">' + esc(c.title) + ' · K.' + esc(c.teacher) + '</div><div>' + esc(c.day) + ' · ' + esc(c.start) + ' - ' + esc(c.end) + '</div></div>' +
+      '<div class="box"><span>Tickets</span><span class="display" style="font-weight:600">' + d.tickets + ' → ' + after + '</span></div>' +
+      '<span style="font-size:12px;color:var(--muted)">' + (mode === 'book' ? 'Free cancel until ' + esc(c.cutoff) + '. ยกเลิกฟรีก่อนเริ่ม 2 ชั่วโมง' : 'Your tickets come back right away. ตั๋วจะคืนทันทีค่ะ') + '</span>' +
+      '<button class="btn" id="okBtn">' + (mode === 'book' ? 'CONFIRM' : 'YES, CANCEL') + '</button>' +
+      '<button class="btn ghost" id="noBtn">BACK</button>';
+    $('sheetBg').classList.add('on');
+    $('noBtn').onclick = closeSheet;
+    $('okBtn').onclick = function () {
+      var b = this; b.disabled = true; b.textContent = '…';
+      api(mode, { key: key }).then(function (j) {
+        closeSheet();
+        if (!j.ok) { toast((MSG[j.error] || j.error).split('\n')[0]); return refresh(); }
+        state.data = j; render();
+        toast(mode === 'book' ? 'Booked! ' + j.tickets + ' tickets left · จองสำเร็จค่ะ' : 'Cancelled · ยกเลิกแล้วค่ะ');
+      }).catch(function () { closeSheet(); toast('Network error. Please try again.'); });
+    };
+  }
+  function closeSheet() { $('sheetBg').classList.remove('on'); }
+  $('sheetBg').onclick = function (e) { if (e.target === this) closeSheet(); };
+
+  function refresh() { return api('me').then(function (j) { if (j.ok) { state.data = j; render(); } else toast(MSG[j.error] || j.error); }); }
+
+  liff.init({ liffId: CFG.liffId }).then(function () {
+    if (!liff.isLoggedIn()) { liff.login(); return; }
+    return refresh();
+  }).catch(function (e) {
+    $('app').innerHTML = '<div class="center"><p>Could not open the booking page. Please open it from the CREWAVE LINE menu.</p><p class="err">' + esc(e && e.message) + '</p></div>';
+  });
+})();
+</script>
+</body>
+</html>
