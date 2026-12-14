@@ -304,6 +304,9 @@
       h += '<div class="note">Closed · booking ends 2 hours before</div>';
     } else if (full) {
       h += '<div class="note">Full · คลาสเต็ม</div>';
+    } else if ((Number(state.data.tickets) || 0) < c.tickets) {
+      h += '<div class="note">Need ' + plural(c.tickets) + ' · you have ' + (Number(state.data.tickets) || 0) + ' · ตั๋วไม่พอค่ะ</div>' +
+        '<button class="btn" data-go="buy">BUY TICKETS · ซื้อตั๋ว</button>';
     } else {
       h += '<button class="btn" data-book="' + esc(c.key) + '">BOOK</button>';
     }
@@ -478,7 +481,7 @@
       var b = this; b.disabled = true; b.textContent = '…';
       api(mode, { key: key }).then(function (j) {
         closeSheet();
-        if (!j.ok) { toast((MSG[j.error] || j.error).split('\n')[0]); return refresh(); }
+        if (!j.ok) { toast((MSG[j.error] || j.error).split('\n')[0]); if (j.error === 'NOT_ENOUGH') go('buy'); return refresh(); }
         state.data = j; state.hist = null; saveCache(j); render();
         toast(mode === 'book' ? 'Booked! ' + j.tickets + ' tickets left · จองสำเร็จค่ะ' : 'Cancelled · ยกเลิกแล้วค่ะ');
       }).catch(function () { closeSheet(); toast('Network error. Please try again.'); });
