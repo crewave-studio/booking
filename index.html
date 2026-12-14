@@ -163,7 +163,7 @@
 <script>
 (function () {
   var CFG = window.CW_CONFIG || {};
-  var state = { data: null, view: 'home', day: null, hist: null, nick: (function () { try { return localStorage.getItem('cw_nick') || ''; } catch (e) { return ''; } })() };
+  var state = { data: null, view: 'home', day: null, hist: null, guest: (function () { try { return localStorage.getItem('cw_guest') === '1'; } catch (e) { return false; } })(), nick: (function () { try { return localStorage.getItem('cw_nick') || ''; } catch (e) { return ''; } })() };
   var $ = function (id) { return document.getElementById(id); };
 
   var LINKS = {
@@ -260,9 +260,19 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-cancel]'), function (b) { b.onclick = function () { openSheet(b.getAttribute('data-cancel'), 'cancel'); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-student]'), function (b) { b.onclick = function () { switchTo(b.getAttribute('data-student')); }; });
     var addB = document.getElementById('addStudent'); if (addB) addB.onclick = function () { renderLink(null, true); };
+    var hn = document.getElementById('haveNick'); if (hn) hn.onclick = function () { renderLink(null, false, true); };
   }
 
   /* ---------- views ---------- */
+
+  var NEW_MSG = "Hi CREWAVE! I'm new and I want to join a class. My name is ";
+  function guestCard() {
+    return '<section class="glass pad" style="display:flex;flex-direction:column;gap:12px" aria-label="Welcome">' +
+      '<div class="display" style="font-weight:700;font-size:20px">Welcome to CREWAVE</div>' +
+      '<div style="font-size:14px">New here? Chat with us to join. After you buy tickets, you can book classes here.<br>นักเรียนใหม่ ทักแชทเพื่อสมัครได้เลยค่ะ ซื้อตั๋วแล้วจองคลาสที่นี่ได้ค่ะ</div>' +
+      '<button class="btn" data-chat="' + esc(NEW_MSG) + '">I\'M NEW · สมัครใหม่</button>' +
+      '<button class="btn ghost" id="haveNick">I\'M A STUDENT · มีชื่อในระบบแล้ว</button></section>';
+  }
 
   function switcher(d) {
     var list = d.students || [];
@@ -292,6 +302,7 @@
       '<div class="top"><div class="logo"><b>CREWAVE</b><small>STUDIO</small></div>' +
       '<button class="iconbtn" data-go="member" aria-label="My member card">' + svg('user', '#fff', 24) + '</button></div>' +
       switcher(d) +
+      (d.guest ? guestCard() :
       '<section class="glass pad" style="display:flex;flex-direction:column;gap:14px" aria-label="Your tickets">' +
         '<div class="row" style="align-items:flex-start"><div><div class="display" style="font-weight:700;font-size:20px">Hi ' + esc(d.nickname) + '</div><div style="font-size:13px">Your tickets · ตั๋วคงเหลือ</div></div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><span class="big">' + esc(d.tickets) + '</span><span style="font-weight:500">tickets</span></div></div>' +
@@ -299,7 +310,7 @@
         '<div style="font-size:13px">' + (d.expiry ? 'Expires ' + esc(d.expiry) : 'No active tickets · กรุณาซื้อตั๋ว') + '</div>' +
         (next ? '<div class="next"><div><span style="font-size:11px">NEXT CLASS · คลาสถัดไป</span><b>' + esc(next.day) + ' · ' + esc(next.start) + ' ' + esc(next.title) + '</b></div><span class="chip">' + plural(next.tickets) + '</span></div>'
               : '<button class="btn dark" data-go="book">BOOK YOUR NEXT CLASS</button>') +
-      '</section>' +
+      '</section>') +
       '<nav class="grid" aria-label="Menu">' + tiles.map(function (t) {
         return '<button class="tile' + (t[3] ? ' main' : '') + '" data-go="' + t[0] + '">' + svg(t[1], t[3] ? '#F14A03' : '#fff', 30) + '<span>' + t[2] + '</span></button>';
       }).join('') + '</nav>' +
@@ -326,6 +337,9 @@
       h += '<div class="note">Closed · booking ends 2 hours before</div>';
     } else if (full) {
       h += '<div class="note">Full · คลาสเต็ม</div>';
+    } else if (state.data.guest) {
+      h += '<div class="note">Join the studio to book · สมัครก่อนจองค่ะ</div>' +
+        '<button class="btn" data-chat="' + esc(NEW_MSG) + '">I\'M NEW · สมัครใหม่</button>';
     } else if ((Number(state.data.tickets) || 0) < c.tickets) {
       h += '<div class="note">Need ' + plural(c.tickets) + ' · you have ' + (Number(state.data.tickets) || 0) + ' · ตั๋วไม่พอค่ะ</div>' +
         '<button class="btn" data-go="buy">BUY TICKETS · ซื้อตั๋ว</button>';
@@ -442,6 +456,7 @@
   }
 
   function viewMember(d) {
+    if (d.guest) return header('MEMBER CARD') + guestCard();
     var list = (d.students && d.students.length) ? d.students : [d.nickname];
     return header('MEMBER CARD') + switcher(d) +
       '<section class="card" style="align-items:center;text-align:center;gap:6px;padding:28px 16px"><span class="display" style="font-weight:700;font-size:26px">' + esc(d.nickname) + '</span><span class="meta">CREWAVE STUDIO member</span><span class="display" style="font-size:15px">' + esc(d.tickets) + ' tickets</span>' + (d.expiry ? '<span class="meta">Expires ' + esc(d.expiry) + '</span>' : '') + '</section>' +
@@ -451,10 +466,10 @@
         '<button class="btn ghost" id="addStudent">+ ADD ANOTHER STUDENT · เพิ่มนักเรียน</button></section>';
   }
 
-  function renderLink(err, adding) {
+  function renderLink(err, adding, fromGuest) {
     document.body.classList.remove('loading');
     $('app').innerHTML =
-      (adding ? '<div class="top"><button class="back" id="linkBack">' + svg('back', '#fff', 22) + 'BACK</button></div>' : '') +
+      (adding || fromGuest ? '<div class="top"><button class="back" id="linkBack">' + svg('back', '#fff', 22) + 'BACK</button></div>' : '') +
       '<div class="center">' +
       '<div class="logo"><b>CREWAVE</b><small>STUDIO</small></div>' +
       '<section class="glass pad" style="display:flex;flex-direction:column;gap:12px">' +
@@ -464,12 +479,21 @@
       '<label for="nick">Nickname · ชื่อเล่น</label>' +
       '<input id="nick" type="text" autocomplete="off" autocapitalize="off">' +
       (err ? '<p class="err" style="white-space:pre-line;margin:0">' + esc(MSG[err] || err) + '</p>' : '') +
-      '<button class="btn" id="linkBtn">' + (adding ? 'ADD STUDENT' : 'CONTINUE') + '</button></section></div>';
-    if (adding) $('linkBack').onclick = function () { render(); };
+      '<button class="btn" id="linkBtn">' + (adding ? 'ADD STUDENT' : 'CONTINUE') + '</button></section>' +
+      (adding ? '' : '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span class="display" style="font-weight:700;font-size:14px">NEW STUDENT? · นักเรียนใหม่</span>' +
+        '<span style="font-size:13px">Not registered yet? Chat with us, or look around first.<br>ยังไม่ได้สมัคร? ทักแชทหรือดูข้อมูลก่อนได้ค่ะ</span>' +
+        '<button class="btn" id="newBtn">I\'M NEW · สมัครใหม่</button>' +
+        '<button class="btn ghost" id="lookBtn">JUST LOOK AROUND · ดูก่อน</button></section>') + '</div>';
+    if (adding || fromGuest) $('linkBack').onclick = function () { render(); };
+    if (!adding) {
+      $('newBtn').onclick = function () { chat(NEW_MSG); };
+      $('lookBtn').onclick = function () { state.guest = true; try { localStorage.setItem('cw_guest', '1'); } catch (e) {} state.view = 'home'; render(); prefetch(); };
+    }
     $('linkBtn').onclick = function () {
       var b = this; b.disabled = true;
       api('link', { nickname: $('nick').value }).then(function (j) {
         if (!j.ok) { renderLink(j.error, adding); return; }
+        state.guest = false; try { localStorage.removeItem('cw_guest'); } catch (e) {}
         state.data = j; state.hist = null; prefetched = false; saveCache(j); state.view = 'home'; render(); prefetch();
         if (adding) toast('Added ' + j.nickname + ' · เพิ่มแล้วค่ะ');
       }).catch(function () { b.disabled = false; });
@@ -480,9 +504,12 @@
     document.body.classList.remove('loading');
     document.body.setAttribute('data-view', state.view);
     var d = state.data;
-    if (!d.linked) { renderLink(d.error); return; }
+    if (!d.linked && !state.guest) { renderLink(d.error); return; }
+    d.guest = !d.linked;
+    if (d.guest) { d.classes = d.classes || []; d.tickets = 0; d.nickname = 'Guest'; }
     var v = state.view, html;
-    if (v === 'book') html = viewBook(d);
+    if (d.guest && (v === 'mine' || v === 'history')) html = header(v === 'mine' ? 'MY BOOKINGS' : 'HISTORY') + guestCard();
+    else if (v === 'book') html = viewBook(d);
     else if (v === 'mine') html = viewMine(d);
     else if (v === 'buy') html = viewBuy();
     else if (v === 'promo') html = viewPromo();
