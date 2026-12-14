@@ -108,11 +108,30 @@
   input[type=text] { border: 1.5px solid rgba(255,255,255,.9); box-shadow: inset 0 1px 3px rgba(96,57,19,.12); }
   .sheet .box { border: 1.5px solid rgba(96,57,19,.15); background: #fff; }
   .sheet .btn.ghost { background: #fff; border: 1.5px solid rgba(96,57,19,.2); }
+
+  /* loading: drifting light */
+  body.loading::after { content: ''; position: fixed; left: -30%; top: -30%; width: 160%; height: 160%; z-index: -1; pointer-events: none; will-change: transform, opacity;
+    background:
+      radial-gradient(28% 22% at 30% 40%, rgba(255,226,40,.85) 0%, rgba(255,226,40,0) 70%),
+      radial-gradient(24% 20% at 72% 62%, rgba(255,240,120,.7) 0%, rgba(255,240,120,0) 70%),
+      radial-gradient(30% 18% at 45% 78%, rgba(255,200,20,.6) 0%, rgba(255,200,20,0) 70%);
+    animation: cwDrift 6s ease-in-out infinite alternate; }
+  @keyframes cwDrift {
+    0%   { transform: translate3d(-6%, -4%, 0) rotate(-6deg) scale(1);    opacity: .75; }
+    50%  { transform: translate3d(4%, 3%, 0)   rotate(4deg)  scale(1.08); opacity: 1; }
+    100% { transform: translate3d(-2%, 6%, 0)  rotate(10deg) scale(1.02); opacity: .85; }
+  }
+  .loader { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; text-shadow: 0 1px 2px rgba(120,45,0,.25); }
+  .loader .logo b { font-size: 30px; }
+  .loader .logo { align-items: center; animation: cwPulse 1.8s ease-in-out infinite; }
+  .loader small.l { font: 500 12px 'Unbounded', sans-serif; letter-spacing: .2em; opacity: .85; }
+  @keyframes cwPulse { 0%, 100% { opacity: .7; transform: scale(.98); } 50% { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { body.loading::after, .loader .logo { animation: none; } }
 </style>
 </head>
-<body>
+<body class="loading">
 <main class="wrap" id="app">
-  <div class="center"><p class="display" style="text-align:center;color:#fff">Loading…</p></div>
+  <div class="loader"><div class="logo"><b>CREWAVE</b><small>STUDIO</small></div><small class="l">LOADING</small></div>
 </main>
 <div class="sheet-bg" id="sheetBg" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet" id="sheet"></div>
@@ -394,6 +413,7 @@
   }
 
   function render() {
+    document.body.classList.remove('loading');
     var d = state.data;
     if (!d.linked) { renderLink(d.error); return; }
     var v = state.view, html;
