@@ -133,6 +133,14 @@
   .wthumbs img { position: absolute; width: 58px; height: 72px; object-fit: cover; object-position: top; border-radius: 8px; border: 1.5px solid #fff; box-shadow: 0 3px 8px rgba(120,50,0,.25); }
   .wthumbs img:first-child { left: 8px; top: 4px; transform: rotate(-4deg); z-index: 1; }
   .wthumbs img:nth-child(2) { left: 16px; top: 0; transform: rotate(5deg); z-index: 2; }
+
+  /* weekly schedule viewer */
+  body[data-view="schedule"] .wrap { padding-bottom: 96px; }
+  .top .wk { font-size: 12px; font-weight: 500; color: #fff; }
+  .poster { margin: 8px 0 0; }
+  .poster img { display: block; width: 100%; border-radius: 14px; box-shadow: 0 10px 26px rgba(90,35,0,.32); }
+  .pbar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); display: flex; justify-content: center; z-index: 4; background: linear-gradient(rgba(247,144,13,0), rgba(232,118,10,.9) 40%); }
+  .pbar .btn { max-width: 448px; }
 </style>
 </head>
 <body class="loading">
@@ -373,14 +381,11 @@
 
   function viewSchedule(d) {
     var ws = d.schedule || {};
-    var imgs = ws.images || [];
-    return header('WEEKLY SCHEDULE') +
-      '<div style="color:#fff;font-weight:500;margin-top:-6px">' + esc(ws.week || '') + '</div>' +
-      (imgs.length ? imgs.map(function (im) {
-        return '<section class="glass" style="padding:8px;border-radius:20px">' + (im.label ? '<div class="display" style="font-weight:700;font-size:13px;padding:4px 6px 8px">' + esc(im.label) + '</div>' : '') +
-          '<img alt="' + esc(im.label || 'Weekly schedule') + '" src="' + esc(im.url) + '" style="display:block;width:100%;border-radius:14px"></section>';
-      }).join('') : '<section class="glass pad">The new schedule comes out every Wednesday. · ตารางใหม่ทุกวันพุธค่ะ</section>') +
-      '<button class="btn" data-go="book">BOOK CLASS</button>';
+    var im = (ws.images || [])[0];
+    return '<div class="top"><button class="back" data-go="home">' + svg('back', '#fff', 22) + 'HOME</button><span class="wk">' + esc(ws.week || '') + '</span></div>' +
+      (im ? '<figure class="poster"><img alt="Weekly schedule" src="' + esc(im.url) + '"></figure>'
+          : '<section class="glass pad">The new schedule comes out every Wednesday. · ตารางใหม่ทุกวันพุธค่ะ</section>') +
+      '<div class="pbar"><button class="btn" data-go="book">BOOK CLASS · จองคลาส</button></div>';
   }
 
   function viewHistory() {
@@ -435,6 +440,7 @@
 
   function render() {
     document.body.classList.remove('loading');
+    document.body.setAttribute('data-view', state.view);
     var d = state.data;
     if (!d.linked) { renderLink(d.error); return; }
     var v = state.view, html;
