@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CREWAVE STUDIO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Prompt:wght@400;500;600&display=swap">
 <style>
   :root { --ink: #3D1F05; --brown: #603913; --cream: #F4DBB2; --orange: #F14A03; --glass: rgba(255,255,255,.28); --edge: rgba(255,255,255,.6); }
@@ -13,14 +16,18 @@
   body {
     color: var(--ink); font-family: 'Prompt', system-ui, sans-serif; font-size: 15px; -webkit-font-smoothing: antialiased;
     background-color: #F7900D;
+  }
+  body::before { content: ''; position: fixed; inset: 0; z-index: -1; transform: translateZ(0); pointer-events: none;
+    background-color: #F7900D;
     background-image:
       radial-gradient(70% 45% at 8% 35%, rgba(255,214,10,.95) 0%, rgba(255,214,10,0) 70%),
       radial-gradient(50% 30% at 0% 100%, rgba(232,240,74,.9) 0%, rgba(232,240,74,0) 70%),
       radial-gradient(60% 40% at 70% 85%, rgba(255,196,12,.8) 0%, rgba(255,196,12,0) 70%),
       linear-gradient(160deg, #FF8A12 0%, #F57C0A 55%, #F99A10 100%);
-    background-attachment: fixed;
   }
-  button { font: inherit; color: inherit; cursor: pointer; }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .08s; }
+  button:active { transform: scale(.96); }
+  .syncing { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: rgba(61,31,5,.75); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 10px; z-index: 7; }
   .wrap { max-width: 480px; margin: 0 auto; padding: 18px 16px 40px; display: flex; flex-direction: column; gap: 16px; }
   .display { font-family: 'Unbounded', sans-serif; }
   .glass { background: var(--glass); border: 1.5px solid var(--edge); border-radius: 22px; }
@@ -183,7 +190,12 @@
     try { liff.openWindow({ url: url, external: false }); } catch (e) { location.href = url; }
   }
 
+  var initP = null;
   function api(action, extra) {
+    if (initP && action !== 'me') return initP.then(function () { return api_(action, extra); });
+    return api_(action, extra);
+  }
+  function api_(action, extra) {
     var q = new URLSearchParams(Object.assign({ action: action, idToken: liff.getIDToken() || '' }, extra || {}));
     return fetch(CFG.api + '?' + q.toString()).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok && j.error === 'LOGIN_EXPIRED') {
@@ -416,7 +428,7 @@
       api(mode, { key: key }).then(function (j) {
         closeSheet();
         if (!j.ok) { toast((MSG[j.error] || j.error).split('\n')[0]); return refresh(); }
-        state.data = j; state.hist = null; render();
+        state.data = j; state.hist = null; saveCache(j); render();
         toast(mode === 'book' ? 'Booked! ' + j.tickets + ' tickets left · จองสำเร็จค่ะ' : 'Cancelled · ยกเลิกแล้วค่ะ');
       }).catch(function () { closeSheet(); toast('Network error. Please try again.'); });
     };
@@ -424,9 +436,22 @@
   function closeSheet() { $('sheetBg').classList.remove('on'); }
   $('sheetBg').onclick = function (e) { if (e.target === this) closeSheet(); };
 
-  function refresh() { return api('me').then(function (j) { if (j.ok) { state.data = j; render(); } else toast(MSG[j.error] || j.error); }); }
+  function saveCache(j) { try { localStorage.setItem('cw_me', JSON.stringify(j)); } catch (e) {} }
+  function loadCache() { try { return JSON.parse(localStorage.getItem('cw_me') || 'null'); } catch (e) { return null; } }
+  function syncing(on) { var el = $('syncBadge'); if (on && !el) { el = document.createElement('div'); el.id = 'syncBadge'; el.className = 'syncing'; el.textContent = 'Updating…'; document.body.appendChild(el); } if (!on && el) el.remove(); }
+  var prefetched = false;
+  function prefetch() {
+    if (prefetched) return; prefetched = true;
+    TEACHERS.forEach(function (t) { var im = new Image(); im.src = t.photo; });
+    if (state.data && state.data.linked && !state.hist) api('history').then(function (j) { if (j.ok) { state.hist = j; if (state.view === 'history') render(); } }).catch(function () {});
+  }
+  function refresh() { return api('me').then(function (j) { syncing(false); if (j.ok) { state.data = j; if (j.linked) saveCache(j); render(); prefetch(); } else toast(MSG[j.error] || j.error); }); }
 
-  liff.init({ liffId: CFG.liffId }).then(function () {
+  var cached = loadCache();
+  (function () { var q = new URLSearchParams(location.search); if (q.get('view')) state.view = q.get('view'); })();
+  if (cached && cached.linked) { state.data = cached; render(); syncing(true); }
+  initP = liff.init({ liffId: CFG.liffId });
+  initP.then(function () {
     if (!liff.isLoggedIn()) { liff.login(); return; }
     var p = new URLSearchParams(location.search);
     if (p.get('view')) state.view = p.get('view');
