@@ -143,6 +143,10 @@
   .poster img { display: block; width: 100%; border-radius: 14px; box-shadow: 0 10px 26px rgba(90,35,0,.32); }
   .pbar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); display: flex; justify-content: center; z-index: 4; background: linear-gradient(rgba(247,144,13,0), rgba(232,118,10,.9) 40%); }
   .pbar .btn { max-width: 448px; }
+
+  .switch { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+  .switch > span { flex: 0 0 auto; color: #fff; font-size: 12px; font-weight: 600; text-shadow: 0 1px 2px rgba(120,45,0,.3); }
+  .switch .tab { min-height: 38px; padding: 0 14px; }
 </style>
 </head>
 <body class="loading">
@@ -159,7 +163,7 @@
 <script>
 (function () {
   var CFG = window.CW_CONFIG || {};
-  var state = { data: null, view: 'home', day: null, hist: null };
+  var state = { data: null, view: 'home', day: null, hist: null, nick: (function () { try { return localStorage.getItem('cw_nick') || ''; } catch (e) { return ''; } })() };
   var $ = function (id) { return document.getElementById(id); };
 
   var LINKS = {
@@ -231,7 +235,7 @@
     return api_(action, extra);
   }
   function api_(action, extra) {
-    var q = new URLSearchParams(Object.assign({ action: action, idToken: liff.getIDToken() || '' }, extra || {}));
+    var q = new URLSearchParams(Object.assign({ action: action, idToken: liff.getIDToken() || '', nick: state.nick || '' }, extra || {}));
     return fetch(CFG.api + '?' + q.toString()).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok && j.error === 'LOGIN_EXPIRED') {
         if (!sessionStorage.getItem('cw_relog')) { sessionStorage.setItem('cw_relog', '1'); liff.logout(); liff.login(); throw new Error('relogin'); }
@@ -254,9 +258,26 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-day]'), function (b) { b.onclick = function () { state.day = b.getAttribute('data-day'); render(); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-book]'), function (b) { b.onclick = function () { openSheet(b.getAttribute('data-book'), 'book'); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-cancel]'), function (b) { b.onclick = function () { openSheet(b.getAttribute('data-cancel'), 'cancel'); }; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-student]'), function (b) { b.onclick = function () { switchTo(b.getAttribute('data-student')); }; });
+    var addB = document.getElementById('addStudent'); if (addB) addB.onclick = function () { renderLink(null, true); };
   }
 
   /* ---------- views ---------- */
+
+  function switcher(d) {
+    var list = d.students || [];
+    if (list.length < 2) return '';
+    return '<nav class="switch" aria-label="Choose student"><span>Booking for · จองให้</span>' + list.map(function (n) {
+      return '<button class="tab" aria-pressed="' + (n.toLowerCase() === String(d.nickname).toLowerCase()) + '" data-student="' + esc(n) + '">' + esc(n) + '</button>';
+    }).join('') + '</nav>';
+  }
+  function switchTo(n) {
+    if (!n || n === state.data.nickname) return;
+    state.nick = n; try { localStorage.setItem('cw_nick', n); } catch (e) {}
+    state.hist = null; prefetched = false; syncing(true);
+    api('me').then(function (j) { syncing(false); if (j.ok) { state.data = j; saveCache(j); render(); prefetch(); toast('Now booking for ' + j.nickname); } else toast(MSG[j.error] || j.error); })
+      .catch(function () { syncing(false); toast('Network error. Please try again.'); });
+  }
 
   function viewHome(d) {
     var mine = d.classes.filter(function (c) { return c.mine; });
@@ -270,6 +291,7 @@
     return '' +
       '<div class="top"><div class="logo"><b>CREWAVE</b><small>STUDIO</small></div>' +
       '<button class="iconbtn" data-go="member" aria-label="My member card">' + svg('user', '#fff', 24) + '</button></div>' +
+      switcher(d) +
       '<section class="glass pad" style="display:flex;flex-direction:column;gap:14px" aria-label="Your tickets">' +
         '<div class="row" style="align-items:flex-start"><div><div class="display" style="font-weight:700;font-size:20px">Hi ' + esc(d.nickname) + '</div><div style="font-size:13px">Your tickets · ตั๋วคงเหลือ</div></div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><span class="big">' + esc(d.tickets) + '</span><span style="font-weight:500">tickets</span></div></div>' +
@@ -317,7 +339,7 @@
     var days = [];
     d.classes.forEach(function (c) { if (days.indexOf(c.date) < 0) days.push(c.date); });
     if (!state.day || days.indexOf(state.day) < 0) state.day = days[0];
-    var h = header('BOOK CLASS') +
+    var h = header('BOOK CLASS') + switcher(d) +
       '<div class="glass pad row"><span>Your tickets · ตั๋วคงเหลือ</span><span class="display" style="font-weight:700;font-size:22px">' + esc(d.tickets) + '</span></div>';
     if (!days.length) return h + '<p class="foot">No classes in the next few days. · ยังไม่มีคลาสในช่วงนี้ค่ะ</p>';
     h += '<div class="tabs" role="tablist">' + days.map(function (day) {
@@ -330,7 +352,7 @@
 
   function viewMine(d) {
     var mine = d.classes.filter(function (c) { return c.mine; });
-    var h = header('MY BOOKINGS');
+    var h = header('MY BOOKINGS') + switcher(d);
     if (!mine.length) return h + '<div class="glass pad" style="display:flex;flex-direction:column;gap:12px"><span>No upcoming bookings. · ยังไม่มีการจองค่ะ</span><button class="btn" data-go="book">BOOK CLASS</button></div>';
     mine.forEach(function (c) { h += '<div class="display" style="font-size:12px;font-weight:600;color:#fff">' + esc(c.day.toUpperCase()) + '</div>' + classCard(c); });
     return h;
@@ -420,26 +442,36 @@
   }
 
   function viewMember(d) {
-    return header('MEMBER CARD') +
-      '<section class="card" style="align-items:center;text-align:center;gap:6px;padding:28px 16px"><span class="display" style="font-weight:700;font-size:26px">' + esc(d.nickname) + '</span><span class="meta">CREWAVE STUDIO member</span><span class="display" style="font-size:15px">' + esc(d.tickets) + ' tickets</span>' + (d.expiry ? '<span class="meta">Expires ' + esc(d.expiry) + '</span>' : '') + '</section>';
+    var list = (d.students && d.students.length) ? d.students : [d.nickname];
+    return header('MEMBER CARD') + switcher(d) +
+      '<section class="card" style="align-items:center;text-align:center;gap:6px;padding:28px 16px"><span class="display" style="font-weight:700;font-size:26px">' + esc(d.nickname) + '</span><span class="meta">CREWAVE STUDIO member</span><span class="display" style="font-size:15px">' + esc(d.tickets) + ' tickets</span>' + (d.expiry ? '<span class="meta">Expires ' + esc(d.expiry) + '</span>' : '') + '</section>' +
+      '<section class="card" style="gap:10px"><span class="title">Students on this LINE · นักเรียนในบัญชีนี้</span>' +
+        '<span class="meta">' + list.map(esc).join(' · ') + '</span>' +
+        '<span class="meta">Parents can add each child and book for them. Each child keeps their own tickets.<br>ผู้ปกครองเพิ่มลูกได้หลายคน ตั๋วแยกของแต่ละคนค่ะ</span>' +
+        '<button class="btn ghost" id="addStudent">+ ADD ANOTHER STUDENT · เพิ่มนักเรียน</button></section>';
   }
 
-  function renderLink(err) {
+  function renderLink(err, adding) {
+    document.body.classList.remove('loading');
     $('app').innerHTML =
+      (adding ? '<div class="top"><button class="back" id="linkBack">' + svg('back', '#fff', 22) + 'BACK</button></div>' : '') +
       '<div class="center">' +
       '<div class="logo"><b>CREWAVE</b><small>STUDIO</small></div>' +
       '<section class="glass pad" style="display:flex;flex-direction:column;gap:12px">' +
-      '<h1 class="display" style="font-size:18px;margin:0">Welcome</h1>' +
-      '<p style="margin:0">First time only: type the nickname you use at the studio.<br>ครั้งแรกเท่านั้น: พิมพ์ชื่อเล่นที่ใช้ที่สตูดิโอค่ะ</p>' +
+      '<h1 class="display" style="font-size:18px;margin:0">' + (adding ? 'Add a student' : 'Welcome') + '</h1>' +
+      '<p style="margin:0">' + (adding ? 'Type the nickname of the other student (for example, your other child).<br>พิมพ์ชื่อเล่นของนักเรียนอีกคน (เช่น ลูกอีกคน) ค่ะ'
+                                       : 'First time only: type the nickname you use at the studio.<br>ครั้งแรกเท่านั้น: พิมพ์ชื่อเล่นที่ใช้ที่สตูดิโอค่ะ') + '</p>' +
       '<label for="nick">Nickname · ชื่อเล่น</label>' +
-      '<input id="nick" type="text" autocomplete="nickname" autocapitalize="off">' +
+      '<input id="nick" type="text" autocomplete="off" autocapitalize="off">' +
       (err ? '<p class="err" style="white-space:pre-line;margin:0">' + esc(MSG[err] || err) + '</p>' : '') +
-      '<button class="btn" id="linkBtn">CONTINUE</button></section></div>';
+      '<button class="btn" id="linkBtn">' + (adding ? 'ADD STUDENT' : 'CONTINUE') + '</button></section></div>';
+    if (adding) $('linkBack').onclick = function () { render(); };
     $('linkBtn').onclick = function () {
       var b = this; b.disabled = true;
       api('link', { nickname: $('nick').value }).then(function (j) {
-        if (!j.ok) { renderLink(j.error); return; }
-        state.data = j; render();
+        if (!j.ok) { renderLink(j.error, adding); return; }
+        state.data = j; state.hist = null; prefetched = false; saveCache(j); state.view = 'home'; render(); prefetch();
+        if (adding) toast('Added ' + j.nickname + ' · เพิ่มแล้วค่ะ');
       }).catch(function () { b.disabled = false; });
     };
   }
@@ -490,7 +522,7 @@
   function closeSheet() { $('sheetBg').classList.remove('on'); }
   $('sheetBg').onclick = function (e) { if (e.target === this) closeSheet(); };
 
-  function saveCache(j) { try { localStorage.setItem('cw_me', JSON.stringify(j)); } catch (e) {} }
+  function saveCache(j) { try { localStorage.setItem('cw_me', JSON.stringify(j)); if (j.nickname) { state.nick = j.nickname; localStorage.setItem('cw_nick', j.nickname); } } catch (e) {} }
   function loadCache() { try { return JSON.parse(localStorage.getItem('cw_me') || 'null'); } catch (e) { return null; } }
   function syncing(on) { var el = $('syncBadge'); if (on && !el) { el = document.createElement('div'); el.id = 'syncBadge'; el.className = 'syncing'; el.textContent = 'Updating…'; document.body.appendChild(el); } if (!on && el) el.remove(); }
   var prefetched = false;
