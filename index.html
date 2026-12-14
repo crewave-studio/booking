@@ -127,6 +127,12 @@
   .loader small.l { font: 500 12px 'Unbounded', sans-serif; letter-spacing: .2em; opacity: .85; }
   @keyframes cwPulse { 0%, 100% { opacity: .7; transform: scale(.98); } 50% { opacity: 1; transform: scale(1); } }
   @media (prefers-reduced-motion: reduce) { body.loading::after, .loader .logo { animation: none; } }
+
+  .weekly { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; }
+  .wthumbs { position: relative; width: 74px; height: 80px; flex-shrink: 0; }
+  .wthumbs img { position: absolute; width: 58px; height: 72px; object-fit: cover; object-position: top; border-radius: 8px; border: 1.5px solid #fff; box-shadow: 0 3px 8px rgba(120,50,0,.25); }
+  .wthumbs img:first-child { left: 8px; top: 4px; transform: rotate(-4deg); z-index: 1; }
+  .wthumbs img:nth-child(2) { left: 16px; top: 0; transform: rotate(5deg); z-index: 2; }
 </style>
 </head>
 <body class="loading">
@@ -250,7 +256,7 @@
       ['book', 'cal', 'BOOK<br>CLASS', true], ['mine', 'list', 'MY<br>BOOKINGS'], ['buy', 'ticket', 'BUY<br>TICKETS'], ['promo', 'tag', 'PROMO-<br>TION'],
       ['timetable', 'table', 'TIME-<br>TABLE'], ['teachers', 'user', 'TEACH-<br>ERS'], ['history', 'hist', 'HISTORY'], ['location', 'pin', 'LOCA-<br>TION']
     ];
-    var special = d.classes.filter(function (c) { return c.tickets === 4; })[0];
+    var ws = d.schedule;
     return '' +
       '<div class="top"><div class="logo"><b>CREWAVE</b><small>STUDIO</small></div>' +
       '<button class="iconbtn" data-go="member" aria-label="My member card">' + svg('user', '#fff', 24) + '</button></div>' +
@@ -265,7 +271,10 @@
       '<nav class="grid" aria-label="Menu">' + tiles.map(function (t) {
         return '<button class="tile' + (t[3] ? ' main' : '') + '" data-go="' + t[0] + '">' + svg(t[1], t[3] ? '#F14A03' : '#fff', 30) + '<span>' + t[2] + '</span></button>';
       }).join('') + '</nav>' +
-      (special ? '<button class="glass pad row" data-go="book" style="text-align:left;width:100%"><div><div class="display" style="font-weight:700;font-size:14px">' + esc(special.title.split('(')[0].toUpperCase()) + '</div><div style="font-size:13px;font-weight:500">' + esc(special.day) + ' · ' + esc(special.start) + ' · ' + plural(special.tickets) + '</div></div>' + svg('arrow', '#fff', 26) + '</button>' : '') +
+      (ws && ws.images && ws.images.length ? '<button class="glass pad weekly" data-go="schedule" aria-label="Weekly schedule">' +
+        '<span class="wthumbs">' + ws.images.slice(0, 1).map(function (im) { return '<img alt="" src="' + esc(im.url) + '">'; }).join('') + '</span>' +
+        '<span style="flex:1;display:flex;flex-direction:column;gap:3px;text-align:left"><span class="display" style="font-weight:700;font-size:14px">WEEKLY SCHEDULE</span>' +
+        '<span style="font-size:13px;font-weight:500">' + esc(ws.week || 'This week') + '</span><span style="font-size:12px">Tap to see all classes · ดูตารางเรียน</span></span>' + svg('arrow', '#fff', 26) + '</button>' : '') +
       '<button class="glass pad" style="text-align:left;width:100%" data-chat="I want to apply for the CREWAVE audition"><div class="display" style="font-weight:700;font-size:14px">APPLY NOW FOR AUDITION</div><div style="font-size:13px">CREWAVE Entertainment trainee audition · สมัครออดิชั่น</div></button>' +
       '<section style="display:flex;flex-direction:column;gap:10px;padding:4px 4px 0"><span class="display" style="font-weight:700;font-size:14px;color:#fff">FOLLOW US</span>' +
         '<div class="social"><button data-open="ig" aria-label="Instagram">' + svg('ig', '#F4DBB2', 22) + '</button><button data-open="tiktok" aria-label="TikTok">' + svg('tiktok', '#F4DBB2', 22) + '</button><button data-open="yt" aria-label="YouTube">' + svg('yt', '#F4DBB2', 22) + '</button><button data-open="line" aria-label="LINE">' + svg('chat', '#F4DBB2', 22) + '</button><span style="font-size:13px;font-weight:500">@crewave_studio</span></div>' +
@@ -362,6 +371,18 @@
       '<button class="btn dark" data-chat="I want to book a private lesson">ASK ON LINE CHAT</button></section>';
   }
 
+  function viewSchedule(d) {
+    var ws = d.schedule || {};
+    var imgs = ws.images || [];
+    return header('WEEKLY SCHEDULE') +
+      '<div style="color:#fff;font-weight:500;margin-top:-6px">' + esc(ws.week || '') + '</div>' +
+      (imgs.length ? imgs.map(function (im) {
+        return '<section class="glass" style="padding:8px;border-radius:20px">' + (im.label ? '<div class="display" style="font-weight:700;font-size:13px;padding:4px 6px 8px">' + esc(im.label) + '</div>' : '') +
+          '<img alt="' + esc(im.label || 'Weekly schedule') + '" src="' + esc(im.url) + '" style="display:block;width:100%;border-radius:14px"></section>';
+      }).join('') : '<section class="glass pad">The new schedule comes out every Wednesday. · ตารางใหม่ทุกวันพุธค่ะ</section>') +
+      '<button class="btn" data-go="book">BOOK CLASS</button>';
+  }
+
   function viewHistory() {
     var h = header('HISTORY');
     var x = state.hist;
@@ -424,6 +445,7 @@
     else if (v === 'timetable') html = viewTimetable(d);
     else if (v === 'teachers') html = viewTeachers();
     else if (v === 'history') html = viewHistory();
+    else if (v === 'schedule') html = viewSchedule(d);
     else if (v === 'location') html = viewLocation();
     else if (v === 'member') html = viewMember(d);
     else html = viewHome(d);
@@ -463,6 +485,7 @@
   function prefetch() {
     if (prefetched) return; prefetched = true;
     TEACHERS.forEach(function (t) { var im = new Image(); im.src = t.photo; });
+    if (state.data && state.data.schedule) (state.data.schedule.images || []).forEach(function (x) { var im = new Image(); im.src = x.url; });
     if (state.data && state.data.linked && !state.hist) api('history').then(function (j) { if (j.ok) { state.hist = j; if (state.view === 'history') render(); } }).catch(function () {});
   }
   function refresh() { return api('me').then(function (j) { syncing(false); if (j.ok) { state.data = j; if (j.linked) saveCache(j); render(); prefetch(); } else toast(MSG[j.error] || j.error); }); }
