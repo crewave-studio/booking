@@ -147,6 +147,11 @@
   .switch { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
   .switch > span { flex: 0 0 auto; color: #fff; font-size: 12px; font-weight: 600; text-shadow: 0 1px 2px rgba(120,45,0,.3); }
   .switch .tab { min-height: 38px; padding: 0 14px; }
+
+  .tile .one { font-size: 8.6px; white-space: nowrap; letter-spacing: -.01em; }
+  .th { display: block; font-size: .86em; font-weight: 500; line-height: 1.35; }
+  .btn .th, .tab .th { font-family: 'Prompt', system-ui, sans-serif; letter-spacing: 0; }
+  #toast { white-space: pre-line; }
 </style>
 </head>
 <body class="loading">
@@ -270,14 +275,14 @@
     return '<section class="glass pad" style="display:flex;flex-direction:column;gap:12px" aria-label="Welcome">' +
       '<div class="display" style="font-weight:700;font-size:20px">Welcome to CREWAVE</div>' +
       '<div style="font-size:14px">New here? Chat with us to join. After you buy tickets, you can book classes here.<br>นักเรียนใหม่ ทักแชทเพื่อสมัครได้เลยค่ะ ซื้อตั๋วแล้วจองคลาสที่นี่ได้ค่ะ</div>' +
-      '<button class="btn" data-chat="' + esc(NEW_MSG) + '">I\'M NEW · สมัครใหม่</button>' +
-      '<button class="btn ghost" id="haveNick">I\'M A STUDENT · มีชื่อในระบบแล้ว</button></section>';
+      '<button class="btn" data-chat="' + esc(NEW_MSG) + '">I\'M NEW<span class="th">สมัครใหม่</span></button>' +
+      '<button class="btn ghost" id="haveNick">I\'M A STUDENT<span class="th">มีชื่อในระบบแล้ว</span></button></section>';
   }
 
   function switcher(d) {
     var list = d.students || [];
     if (list.length < 2) return '';
-    return '<nav class="switch" aria-label="Choose student"><span>Booking for · จองให้</span>' + list.map(function (n) {
+    return '<nav class="switch" aria-label="Choose student"><span>Booking for<span class="th">จองให้</span></span>' + list.map(function (n) {
       return '<button class="tab" aria-pressed="' + (n.toLowerCase() === String(d.nickname).toLowerCase()) + '" data-student="' + esc(n) + '">' + esc(n) + '</button>';
     }).join('') + '</nav>';
   }
@@ -295,7 +300,7 @@
     var pct = Math.max(4, Math.min(100, Math.round(d.tickets / 12 * 100)));
     var tiles = [
       ['book', 'cal', 'BOOK<br>CLASS', true], ['mine', 'list', 'MY<br>BOOKINGS'], ['buy', 'ticket', 'BUY<br>TICKETS'], ['promo', 'tag', 'PROMO-<br>TION'],
-      ['timetable', 'table', 'TIME-<br>TABLE'], ['teachers', 'user', 'TEACH-<br>ERS'], ['history', 'hist', 'HISTORY'], ['location', 'pin', 'LOCA-<br>TION']
+      ['timetable', 'table', 'TIME-<br>TABLE'], ['teachers', 'user', '<b class="one">TEACHERS</b>'], ['history', 'hist', 'HISTORY'], ['location', 'pin', '<b class="one">LOCATION</b>']
     ];
     var ws = d.schedule, wimg = ws && ws.images && ws.images[0];
     return '' +
@@ -304,11 +309,11 @@
       switcher(d) +
       (d.guest ? guestCard() :
       '<section class="glass pad" style="display:flex;flex-direction:column;gap:14px" aria-label="Your tickets">' +
-        '<div class="row" style="align-items:flex-start"><div><div class="display" style="font-weight:700;font-size:20px">Hi ' + esc(d.nickname) + '</div><div style="font-size:13px">Your tickets · ตั๋วคงเหลือ</div></div>' +
+        '<div class="row" style="align-items:flex-start"><div><div class="display" style="font-weight:700;font-size:20px">Hi ' + esc(d.nickname) + '</div><div style="font-size:13px">Your tickets<span class="th">ตั๋วคงเหลือ</span></div></div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><span class="big">' + esc(d.tickets) + '</span><span style="font-weight:500">tickets</span></div></div>' +
         '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-        '<div style="font-size:13px">' + (d.expiry ? 'Expires ' + esc(d.expiry) : 'No active tickets · กรุณาซื้อตั๋ว') + '</div>' +
-        (next ? '<div class="next"><div><span style="font-size:11px">NEXT CLASS · คลาสถัดไป</span><b>' + esc(next.day) + ' · ' + esc(next.start) + ' ' + esc(next.title) + '</b></div><span class="chip">' + plural(next.tickets) + '</span></div>'
+        '<div style="font-size:13px">' + (d.expiry ? 'Expires ' + esc(d.expiry) : 'No active tickets<span class="th">กรุณาซื้อตั๋ว</span>') + '</div>' +
+        (next ? '<div class="next"><div><span style="font-size:11px">NEXT CLASS<span class="th">คลาสถัดไป</span></span><b>' + esc(next.day) + ' · ' + esc(next.start) + ' ' + esc(next.title) + '</b></div><span class="chip">' + plural(next.tickets) + '</span></div>'
               : '<button class="btn dark" data-go="book">BOOK YOUR NEXT CLASS</button>') +
       '</section>') +
       '<nav class="grid" aria-label="Menu">' + tiles.map(function (t) {
@@ -317,8 +322,8 @@
       '<button class="glass pad weekly" data-go="schedule" aria-label="Weekly schedule">' +
         '<span class="wthumbs">' + (wimg ? '<img alt="" src="' + esc(thumb(wimg.url, 240)) + '">' : '<i class="wph"></i>') + '</span>' +
         '<span style="flex:1;display:flex;flex-direction:column;gap:3px;text-align:left"><span class="display" style="font-weight:700;font-size:14px">WEEKLY SCHEDULE</span>' +
-        '<span style="font-size:13px;font-weight:500">' + esc((ws && ws.week) || 'This week') + '</span><span style="font-size:12px">Tap to see all classes · ดูตารางเรียน</span></span>' + svg('arrow', '#fff', 26) + '</button>' +
-      '<button class="glass pad" style="text-align:left;width:100%" data-chat="I want to apply for the CREWAVE audition"><div class="display" style="font-weight:700;font-size:14px">APPLY NOW FOR AUDITION</div><div style="font-size:13px">CREWAVE Entertainment trainee audition · สมัครออดิชั่น</div></button>' +
+        '<span style="font-size:13px;font-weight:500">' + esc((ws && ws.week) || 'This week') + '</span><span style="font-size:12px">Tap to see all classes<span class="th">ดูตารางเรียน</span></span></span>' + svg('arrow', '#fff', 26) + '</button>' +
+      '<button class="glass pad" style="text-align:left;width:100%" data-chat="I want to apply for the CREWAVE audition"><div class="display" style="font-weight:700;font-size:14px">APPLY NOW FOR AUDITION</div><div style="font-size:13px">CREWAVE Entertainment trainee audition<span class="th">สมัครออดิชั่น</span></div></button>' +
       '<section style="display:flex;flex-direction:column;gap:10px;padding:4px 4px 0"><span class="display" style="font-weight:700;font-size:14px;color:#fff">FOLLOW US</span>' +
         '<div class="social"><button data-open="ig" aria-label="Instagram">' + svg('ig', '#F4DBB2', 22) + '</button><button data-open="tiktok" aria-label="TikTok">' + svg('tiktok', '#F4DBB2', 22) + '</button><button data-open="yt" aria-label="YouTube">' + svg('yt', '#F4DBB2', 22) + '</button><button data-open="line" aria-label="LINE">' + svg('chat', '#F4DBB2', 22) + '</button><span style="font-size:13px;font-weight:500">@crewave_studio</span></div>' +
       '</section>';
@@ -331,18 +336,18 @@
       '<span class="meta">K.' + esc(c.teacher) + ' · ' + esc(c.start) + ' - ' + esc(c.end) + ' · ' + c.booked + ' / ' + c.cap + ' booked</span>' +
       (c.names && c.names.length ? '<span class="meta" style="color:#6E5338">' + esc(c.names.join(', ')) + '</span>' : '');
     if (c.mine) {
-      h += '<div class="note mine">Booked · จองแล้ว' + (c.closed ? '' : ' · cancel until ' + esc(c.cutoff)) + '</div>';
+      h += '<div class="note mine">Booked<span class="th">จองแล้ว</span>' + (c.closed ? '' : ' · cancel until ' + esc(c.cutoff)) + '</div>';
       if (!c.closed) h += '<button class="btn ghost" data-cancel="' + esc(c.key) + '">CANCEL</button>';
     } else if (c.closed) {
       h += '<div class="note">Closed · booking ends 2 hours before</div>';
     } else if (full) {
-      h += '<div class="note">Full · คลาสเต็ม</div>';
+      h += '<div class="note">Full<span class="th">คลาสเต็ม</span></div>';
     } else if (state.data.guest) {
-      h += '<div class="note">Join the studio to book · สมัครก่อนจองค่ะ</div>' +
-        '<button class="btn" data-chat="' + esc(NEW_MSG) + '">I\'M NEW · สมัครใหม่</button>';
+      h += '<div class="note">Join the studio to book<span class="th">สมัครก่อนจองค่ะ</span></div>' +
+        '<button class="btn" data-chat="' + esc(NEW_MSG) + '">I\'M NEW<span class="th">สมัครใหม่</span></button>';
     } else if ((Number(state.data.tickets) || 0) < c.tickets) {
-      h += '<div class="note">Need ' + plural(c.tickets) + ' · you have ' + (Number(state.data.tickets) || 0) + ' · ตั๋วไม่พอค่ะ</div>' +
-        '<button class="btn" data-go="buy">BUY TICKETS · ซื้อตั๋ว</button>';
+      h += '<div class="note">Need ' + plural(c.tickets) + ' · you have ' + (Number(state.data.tickets) || 0) + '<span class="th">ตั๋วไม่พอค่ะ</span></div>' +
+        '<button class="btn" data-go="buy">BUY TICKETS<span class="th">ซื้อตั๋ว</span></button>';
     } else {
       h += '<button class="btn" data-book="' + esc(c.key) + '">BOOK</button>';
     }
@@ -354,8 +359,8 @@
     d.classes.forEach(function (c) { if (days.indexOf(c.date) < 0) days.push(c.date); });
     if (!state.day || days.indexOf(state.day) < 0) state.day = days[0];
     var h = header('BOOK CLASS') + switcher(d) +
-      '<div class="glass pad row"><span>Your tickets · ตั๋วคงเหลือ</span><span class="display" style="font-weight:700;font-size:22px">' + esc(d.tickets) + '</span></div>';
-    if (!days.length) return h + '<p class="foot">No classes in the next few days. · ยังไม่มีคลาสในช่วงนี้ค่ะ</p>';
+      '<div class="glass pad row"><span>Your tickets<span class="th">ตั๋วคงเหลือ</span></span><span class="display" style="font-weight:700;font-size:22px">' + esc(d.tickets) + '</span></div>';
+    if (!days.length) return h + '<p class="foot">No classes in the next few days.<span class="th">ยังไม่มีคลาสในช่วงนี้ค่ะ</span></p>';
     h += '<div class="tabs" role="tablist">' + days.map(function (day) {
       var c = d.classes.filter(function (x) { return x.date === day; })[0];
       return '<button class="tab" role="tab" aria-pressed="' + (day === state.day) + '" data-day="' + day + '">' + esc(c.day.toUpperCase()) + '</button>';
@@ -367,7 +372,7 @@
   function viewMine(d) {
     var mine = d.classes.filter(function (c) { return c.mine; });
     var h = header('MY BOOKINGS') + switcher(d);
-    if (!mine.length) return h + '<div class="glass pad" style="display:flex;flex-direction:column;gap:12px"><span>No upcoming bookings. · ยังไม่มีการจองค่ะ</span><button class="btn" data-go="book">BOOK CLASS</button></div>';
+    if (!mine.length) return h + '<div class="glass pad" style="display:flex;flex-direction:column;gap:12px"><span>No upcoming bookings.<span class="th">ยังไม่มีการจองค่ะ</span></span><button class="btn" data-go="book">BOOK CLASS</button></div>';
     mine.forEach(function (c) { h += '<div class="display" style="font-size:12px;font-weight:600;color:#fff">' + esc(c.day.toUpperCase()) + '</div>' + classCard(c); });
     return h;
   }
@@ -426,8 +431,8 @@
     var im = (ws.images || [])[0];
     return '<div class="top"><button class="back" data-go="home">' + svg('back', '#fff', 22) + 'HOME</button><span class="wk">' + esc(ws.week || '') + '</span></div>' +
       (im ? '<figure class="poster"><img alt="Weekly schedule" src="' + esc(im.url) + '" style="background:url(' + esc(thumb(im.url, 240)) + ') center/cover"></figure>'
-          : '<section class="glass pad">The new schedule comes out every Wednesday. · ตารางใหม่ทุกวันพุธค่ะ</section>') +
-      '<div class="pbar"><button class="btn" data-go="book">BOOK CLASS · จองคลาส</button></div>';
+          : '<section class="glass pad">The new schedule comes out every Wednesday.<span class="th">ตารางใหม่ทุกวันพุธค่ะ</span></section>') +
+      '<div class="pbar"><button class="btn" data-go="book">BOOK CLASS<span class="th">จองคลาส</span></button></div>';
   }
 
   function viewHistory() {
@@ -437,12 +442,12 @@
       api('history').then(function (j) { state.hist = j.ok ? j : { attendance: [], purchases: [], error: j.error }; if (state.view === 'history') render(); });
       return h + '<p class="foot" style="color:#fff">Loading…</p>';
     }
-    h += '<section class="card"><span class="title">CLASSES · คลาสที่เรียน</span><div class="list">' +
+    h += '<section class="card"><span class="title">CLASSES<span class="th">คลาสที่เรียน</span></span><div class="list">' +
       (x.attendance.length ? x.attendance.map(function (a) {
         var sign = a.kind === 'CLASS' ? '-' + a.tickets : (a.kind === 'EXPIRED' ? 'expired ' + a.tickets : 'refund ' + a.tickets);
         return '<div class="item"><div><b>' + esc(a.what) + '</b><small>' + esc(a.date) + (a.line ? ' · booked on LINE' : '') + '</small></div><span>' + sign + '</span></div>';
       }).join('') : '<span class="meta">No classes yet.</span>') + '</div></section>';
-    h += '<section class="card"><span class="title">PURCHASES · การซื้อ</span><div class="list">' +
+    h += '<section class="card"><span class="title">PURCHASES<span class="th">การซื้อ</span></span><div class="list">' +
       (x.purchases.length ? x.purchases.map(function (p) {
         return '<div class="item"><div><b>+' + plural(p.tickets) + '</b><small>' + esc(p.date) + (p.detail ? ' · ' + esc(p.detail) : '') + (p.expiry ? ' · exp ' + esc(p.expiry) : '') + '</small></div><span>' + (p.price ? money(Math.round(p.price)) : '') + '</span></div>';
       }).join('') : '<span class="meta">No purchases yet.</span>') + '</div></section>';
@@ -460,10 +465,10 @@
     var list = (d.students && d.students.length) ? d.students : [d.nickname];
     return header('MEMBER CARD') + switcher(d) +
       '<section class="card" style="align-items:center;text-align:center;gap:6px;padding:28px 16px"><span class="display" style="font-weight:700;font-size:26px">' + esc(d.nickname) + '</span><span class="meta">CREWAVE STUDIO member</span><span class="display" style="font-size:15px">' + esc(d.tickets) + ' tickets</span>' + (d.expiry ? '<span class="meta">Expires ' + esc(d.expiry) + '</span>' : '') + '</section>' +
-      '<section class="card" style="gap:10px"><span class="title">Students on this LINE · นักเรียนในบัญชีนี้</span>' +
+      '<section class="card" style="gap:10px"><span class="title">Students on this LINE<span class="th">นักเรียนในบัญชีนี้</span></span>' +
         '<span class="meta">' + list.map(esc).join(' · ') + '</span>' +
         '<span class="meta">Parents can add each child and book for them. Each child keeps their own tickets.<br>ผู้ปกครองเพิ่มลูกได้หลายคน ตั๋วแยกของแต่ละคนค่ะ</span>' +
-        '<button class="btn ghost" id="addStudent">+ ADD ANOTHER STUDENT · เพิ่มนักเรียน</button></section>';
+        '<button class="btn ghost" id="addStudent">+ ADD ANOTHER STUDENT<span class="th">เพิ่มนักเรียน</span></button></section>';
   }
 
   function renderLink(err, adding, fromGuest) {
@@ -476,14 +481,14 @@
       '<h1 class="display" style="font-size:18px;margin:0">' + (adding ? 'Add a student' : 'Welcome') + '</h1>' +
       '<p style="margin:0">' + (adding ? 'Type the nickname of the other student (for example, your other child).<br>พิมพ์ชื่อเล่นของนักเรียนอีกคน (เช่น ลูกอีกคน) ค่ะ'
                                        : 'First time only: type the nickname you use at the studio.<br>ครั้งแรกเท่านั้น: พิมพ์ชื่อเล่นที่ใช้ที่สตูดิโอค่ะ') + '</p>' +
-      '<label for="nick">Nickname · ชื่อเล่น</label>' +
+      '<label for="nick">Nickname<span class="th">ชื่อเล่น</span></label>' +
       '<input id="nick" type="text" autocomplete="off" autocapitalize="off">' +
       (err ? '<p class="err" style="white-space:pre-line;margin:0">' + esc(MSG[err] || err) + '</p>' : '') +
       '<button class="btn" id="linkBtn">' + (adding ? 'ADD STUDENT' : 'CONTINUE') + '</button></section>' +
-      (adding ? '' : '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span class="display" style="font-weight:700;font-size:14px">NEW STUDENT? · นักเรียนใหม่</span>' +
+      (adding ? '' : '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span class="display" style="font-weight:700;font-size:14px">NEW STUDENT?<span class="th">นักเรียนใหม่</span></span>' +
         '<span style="font-size:13px">Not registered yet? Chat with us, or look around first.<br>ยังไม่ได้สมัคร? ทักแชทหรือดูข้อมูลก่อนได้ค่ะ</span>' +
-        '<button class="btn" id="newBtn">I\'M NEW · สมัครใหม่</button>' +
-        '<button class="btn ghost" id="lookBtn">JUST LOOK AROUND · ดูก่อน</button></section>') + '</div>';
+        '<button class="btn" id="newBtn">I\'M NEW<span class="th">สมัครใหม่</span></button>' +
+        '<button class="btn ghost" id="lookBtn">JUST LOOK AROUND<span class="th">ดูก่อน</span></button></section>') + '</div>';
     if (adding || fromGuest) $('linkBack').onclick = function () { render(); };
     if (!adding) {
       $('newBtn').onclick = function () { chat(NEW_MSG); };
@@ -495,7 +500,7 @@
         if (!j.ok) { renderLink(j.error, adding); return; }
         state.guest = false; try { localStorage.removeItem('cw_guest'); } catch (e) {}
         state.data = j; state.hist = null; prefetched = false; saveCache(j); state.view = 'home'; render(); prefetch();
-        if (adding) toast('Added ' + j.nickname + ' · เพิ่มแล้วค่ะ');
+        if (adding) toast('Added ' + j.nickname + '\nเพิ่มแล้วค่ะ');
       }).catch(function () { b.disabled = false; });
     };
   }
@@ -531,7 +536,7 @@
       '<h2 class="display" id="sheetTitle" style="font-size:18px;margin:0">' + (mode === 'book' ? 'Book this class?' : 'Cancel this booking?') + '</h2>' +
       '<div><div style="font-weight:500">' + esc(c.title) + ' · K.' + esc(c.teacher) + '</div><div>' + esc(c.day) + ' · ' + esc(c.start) + ' - ' + esc(c.end) + '</div></div>' +
       '<div class="box"><span>Tickets</span><span class="display" style="font-weight:600">' + d.tickets + ' → ' + after + '</span></div>' +
-      '<span style="font-size:12px;color:#6E5338">' + (mode === 'book' ? 'Free cancel until ' + esc(c.cutoff) + '. ยกเลิกฟรีก่อนเริ่ม 2 ชั่วโมง' : 'Your tickets come back right away. ตั๋วจะคืนทันทีค่ะ') + '</span>' +
+      '<span style="font-size:12px;color:#6E5338">' + (mode === 'book' ? 'Free cancel until ' + esc(c.cutoff) + '.<span class="th">ยกเลิกฟรีก่อนเริ่ม 2 ชั่วโมง</span>' : 'Your tickets come back right away.<span class="th">ตั๋วจะคืนทันทีค่ะ</span>') + '</span>' +
       '<button class="btn" id="okBtn">' + (mode === 'book' ? 'CONFIRM' : 'YES, CANCEL') + '</button>' +
       '<button class="btn ghost" id="noBtn">BACK</button>';
     $('sheetBg').classList.add('on');
@@ -542,7 +547,7 @@
         closeSheet();
         if (!j.ok) { toast((MSG[j.error] || j.error).split('\n')[0]); if (j.error === 'NOT_ENOUGH') go('buy'); return refresh(); }
         state.data = j; state.hist = null; saveCache(j); render();
-        toast(mode === 'book' ? 'Booked! ' + j.tickets + ' tickets left · จองสำเร็จค่ะ' : 'Cancelled · ยกเลิกแล้วค่ะ');
+        toast(mode === 'book' ? 'Booked! ' + j.tickets + ' tickets left\nจองสำเร็จค่ะ' : 'Cancelled\nยกเลิกแล้วค่ะ');
       }).catch(function () { closeSheet(); toast('Network error. Please try again.'); });
     };
   }
