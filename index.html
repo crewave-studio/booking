@@ -392,7 +392,7 @@
     return header('PROMOTION') +
       '<section class="card"><span class="title">TRAIN MORE, SAVE MORE</span><span>ยิ่งเรียนเยอะ ยิ่งคุ้ม</span>' +
       '<div class="list">' + PRICES.slice(1).map(function (p) {
-        return '<div class="item"><div><b>' + esc(p.name) + ' · ' + plural(p.tickets) + '</b><small>' + (p.extra ? p.extra + ' · ' : '') + 'Period of use: ' + p.valid + ' from purchase</small></div><div style="text-align:right"><b>' + money(p.price) + '</b><small>' + p.save + ' (' + money(p.normal - p.price) + ')</small></div></div>';
+        return '<div class="item"><div><b>' + esc(p.name) + ' · ' + plural(p.tickets) + '</b><small>' + (p.extra ? p.extra + ' · ' : '') + 'Period of use: ' + p.valid + ' from purchase</small></div><div style="text-align:right;white-space:nowrap;flex-shrink:0"><b>' + money(p.price) + '</b><small>' + p.save + '</small><small>' + money(p.normal - p.price) + '</small></div></div>';
       }).join('') + '</div></section>' +
       '<section class="card"><span class="title">HOW TICKETS WORK</span><ul class="tight">' +
         '<li>1 ticket = 400 THB. Tickets work for both dance and vocal group classes.<br><small>ตั๋วใช้ได้ทั้งคลาสเต้นและร้องเพลง</small></li>' +
