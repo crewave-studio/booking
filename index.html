@@ -498,6 +498,9 @@
       '<div class="pbar"><button class="btn" data-go="book">BOOK CLASS<span class="th">จองคลาส</span></button></div>';
   }
 
+  // Class names typed in different ways in the sheet (choreo / Choreo) are shown the same way: each word starts with a capital letter.
+  function capWords(t) { return String(t || '').replace(/(^|[\s(\/-])([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); }); }
+
   function viewHistory() {
     var h = header('HISTORY');
     var x = state.hist;
@@ -508,7 +511,7 @@
     h += '<section class="card"><span class="title">CLASSES<span class="th">คลาสที่เรียน</span></span><div class="list">' +
       (x.attendance.length ? x.attendance.map(function (a) {
         var sign = a.kind === 'CLASS' ? '-' + a.tickets : (a.kind === 'EXPIRED' ? 'expired ' + a.tickets : 'refund ' + a.tickets);
-        return '<div class="item"><div><b>' + esc(a.what) + '</b><small>' + esc(a.date) + (a.line ? ' · booked on LINE' : '') + '</small></div><span>' + sign + '</span></div>';
+        return '<div class="item"><div><b>' + esc(a.kind === 'CLASS' ? capWords(a.what) : a.what) + '</b><small>' + esc(a.date) + (a.line ? ' · booked on LINE' : '') + '</small></div><span>' + sign + '</span></div>';
       }).join('') : '<span class="meta">No classes yet.</span>') + '</div></section>';
     h += '<section class="card"><span class="title">PURCHASES<span class="th">การซื้อ</span></span><div class="list">' +
       (x.purchases.length ? x.purchases.map(function (p) {
