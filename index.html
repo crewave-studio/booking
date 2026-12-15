@@ -282,7 +282,7 @@
   function switcher(d) {
     var list = d.students || [];
     if (list.length < 2) return '';
-    return '<nav class="switch" aria-label="Choose student"><span>Booking for จองให้</span>' + list.map(function (n) {
+    return '<nav class="switch" aria-label="Choose student"><span>Booking for</span>' + list.map(function (n) {
       return '<button class="tab" aria-pressed="' + (n.toLowerCase() === String(d.nickname).toLowerCase()) + '" data-student="' + esc(n) + '">' + esc(n) + '</button>';
     }).join('') + '</nav>';
   }
