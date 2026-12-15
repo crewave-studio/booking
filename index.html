@@ -188,7 +188,7 @@
     { name: 'DOS', photo: 'img/teachers/dos.png', pw: 141, pl: -30, pt: -11, type: 'Dance', classes: 'Choreo Class (Sat) · Core Class (Sun) · Private lesson' },
     { name: 'IYA', photo: 'img/teachers/iya.png', pw: 107, pl: 4, pt: 3, type: 'Dance', classes: 'Girls Hiphop (Sat) · Private lesson' },
     { name: 'PIN', photo: 'img/teachers/pin.png', pw: 115, pl: -18, pt: 0, type: 'Dance', classes: 'Cover Dance (Sun) · Private lesson' },
-    { name: 'KEVIN', photo: 'img/teachers/kevin.png', pw: 130, pl: -25, pt: -1, type: 'Vocal', classes: 'Ploi Joy · Cover Vocal (Sat, Sun) · Private lesson' }
+    { name: 'KEVIN', photo: 'img/teachers/kevin.png', pw: 130, pl: -25, pt: -1, type: 'Vocal', classes: 'Ploi Joy, Cover Vocal (Sat, Sun) · Private lesson' }
   ];
 
   var MSG = {
@@ -282,7 +282,7 @@
   function switcher(d) {
     var list = d.students || [];
     if (list.length < 2) return '';
-    return '<nav class="switch" aria-label="Choose student"><span>Booking for<span class="th">จองให้</span></span>' + list.map(function (n) {
+    return '<nav class="switch" aria-label="Choose student"><span>Booking for จองให้</span>' + list.map(function (n) {
       return '<button class="tab" aria-pressed="' + (n.toLowerCase() === String(d.nickname).toLowerCase()) + '" data-student="' + esc(n) + '">' + esc(n) + '</button>';
     }).join('') + '</nav>';
   }
@@ -299,8 +299,8 @@
     var next = mine[0];
     var pct = Math.max(4, Math.min(100, Math.round(d.tickets / 12 * 100)));
     var tiles = [
-      ['book', 'cal', 'BOOK<br>CLASS', true], ['mine', 'list', 'MY<br>BOOKINGS'], ['buy', 'ticket', 'BUY<br>TICKETS'], ['promo', 'tag', 'PROMO-<br>TION'],
-      ['timetable', 'table', 'TIME-<br>TABLE'], ['teachers', 'user', '<b class="one">TEACHERS</b>'], ['history', 'hist', 'HISTORY'], ['location', 'pin', '<b class="one">LOCATION</b>']
+      ['book', 'cal', 'BOOK<br>CLASS', true], ['mine', 'list', 'MY<br>BOOKINGS'], ['buy', 'ticket', 'BUY<br>TICKETS'], ['promo', 'tag', '<b class="one">PROMOTION</b>'],
+      ['timetable', 'table', 'TIME<br>TABLE'], ['teachers', 'user', '<b class="one">TEACHERS</b>'], ['history', 'hist', 'HISTORY'], ['location', 'pin', '<b class="one">LOCATION</b>']
     ];
     var ws = d.schedule, wimg = ws && ws.images && ws.images[0];
     return '' +
@@ -392,7 +392,7 @@
     return header('PROMOTION') +
       '<section class="card"><span class="title">TRAIN MORE, SAVE MORE</span><span>ยิ่งเรียนเยอะ ยิ่งคุ้ม</span>' +
       '<div class="list">' + PRICES.slice(1).map(function (p) {
-        return '<div class="item"><div><b>' + esc(p.name) + ' · ' + plural(p.tickets) + '</b><small>' + (p.extra ? p.extra + ' · ' : '') + 'Period of use: ' + p.valid + ' from purchase</small></div><div style="text-align:right;white-space:nowrap;flex-shrink:0"><b>' + money(p.price) + '</b><small>' + p.save + '</small><small>' + money(p.normal - p.price) + '</small></div></div>';
+        return '<div class="item"><div><b>' + esc(p.name) + ' · ' + plural(p.tickets) + '</b><small>' + (p.extra ? p.extra + ' · ' : '') + 'Period of use: ' + p.valid + ' from purchase</small></div><div style="text-align:right;white-space:nowrap;flex-shrink:0"><b>' + money(p.price) + '</b><small>' + p.save + '</small><small>(' + money(p.normal - p.price) + ')</small></div></div>';
       }).join('') + '</div></section>' +
       '<section class="card"><span class="title">HOW TICKETS WORK</span><ul class="tight">' +
         '<li>1 ticket = 400 THB. Tickets work for both dance and vocal group classes.<br><small>ตั๋วใช้ได้ทั้งคลาสเต้นและร้องเพลง</small></li>' +
@@ -419,9 +419,9 @@
   function viewTeachers() {
     return header('TEACHERS') + TEACHERS.map(function (t) {
       return '<section class="card tcard" style="flex-direction:row;align-items:center;gap:14px"><div class="tphoto"><img alt="K.' + t.name + '" src="' + t.photo + '" style="left:' + t.pl + 'px;top:' + t.pt + 'px;width:' + t.pw + 'px"></div>' +
-        '<div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="row"><span class="title" style="font-size:16px">K.' + t.name + '</span><span class="pill">' + t.type + '</span></div><span class="meta">' + esc(t.classes) + '</span></div></section>';
+        '<div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="row"><span class="title" style="font-size:16px">K.' + t.name + '</span><span class="pill">' + t.type + '</span></div><span class="meta">' + String(t.classes).split(' · ').map(esc).join('<br>') + '</span></div></section>';
     }).join('') +
-      '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span class="display" style="font-weight:700;font-size:14px">PRIVATE LESSON</span><span style="font-size:14px">1:1 lesson · 60 min · 5 tickets. Ask us for the teacher\'s free time.<br>เรียนตัวต่อตัว 60 นาที ใช้ 5 ตั๋ว</span>' +
+      '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span class="display" style="font-weight:700;font-size:14px">PRIVATE LESSON</span><span style="font-size:14px">1:1 lesson · 60 min · 5 tickets.<br>Ask us for the teacher\'s free time.<br>เรียนตัวต่อตัว 60 นาที ใช้ 5 ตั๋ว</span>' +
       '<button class="btn dark" data-chat="I want to book a private lesson">ASK ON LINE CHAT</button></section>';
   }
 
