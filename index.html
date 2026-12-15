@@ -299,7 +299,7 @@
     return api_(action, extra);
   }
   function api_(action, extra) {
-    var q = new URLSearchParams(Object.assign({ action: action, idToken: liff.getIDToken() || '', nick: state.nick || '' }, extra || {}));
+    var q = new URLSearchParams(Object.assign({ action: action, idToken: liff.getIDToken() || '', nick: (state.data && state.data.linked && state.data.nickname) || state.nick || '' }, extra || {}));
     return fetch(CFG.api + '?' + q.toString()).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok && j.error === 'LOGIN_EXPIRED') {
         if (!sessionStorage.getItem('cw_relog')) { sessionStorage.setItem('cw_relog', '1'); liff.logout(); liff.login(); throw new Error('relogin'); }
@@ -348,9 +348,9 @@
   }
   function switchTo(n) {
     if (!n || n === state.data.nickname) return;
-    state.nick = n; try { localStorage.setItem('cw_nick', n); } catch (e) {}
+    // The student only changes after the server answers, so a booking always goes to the student shown on screen.
     state.hist = null; prefetched = false; syncing(true);
-    api('me').then(function (j) { syncing(false); if (j.ok) { state.data = j; saveCache(j); render(); prefetch(); toast('Now booking for ' + j.nickname); } else toast(msgOf(j.error)); })
+    api('me', { nick: n }).then(function (j) { syncing(false); if (j.ok) { state.data = j; saveCache(j); render(); prefetch(); toast('Now booking for ' + j.nickname); } else toast(msgOf(j.error)); })
       .catch(function () { syncing(false); toast('Network error. Please try again.'); });
   }
 
@@ -618,7 +618,7 @@
         if (!j.ok) { toast(msgOf(j.error)); if (j.error === 'NOT_ENOUGH') go('buy'); return refresh(); }
         state.data = j; state.hist = null; saveCache(j); render();
         toast(mode === 'book' ? 'Booked! ' + j.tickets + ' tickets left\nจองสำเร็จค่ะ' : 'Cancelled\nยกเลิกแล้วค่ะ');
-      }).catch(function () { closeSheet(); toast('Network error. Please try again.'); });
+      }).catch(function () { closeSheet(); toast('Network error. Please try again.'); refresh().catch(function () {}); });
     };
   }
   function closeSheet() { $('sheetBg').classList.remove('on'); }
