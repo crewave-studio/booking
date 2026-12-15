@@ -332,10 +332,13 @@
   function classCard(c) {
     var full = c.booked >= c.cap;
     var h = '<article class="card' + (c.closed && !c.mine ? ' closed' : '') + '">' +
-      '<div class="row"><span class="title">' + esc(c.start) + ' ' + esc(c.title) + '</span><span class="pill">' + plural(c.tickets).toUpperCase() + '</span></div>' +
+      '<div class="row"><span class="title">' + esc(c.start) + ' ' + esc(c.title) + '</span><span class="pill">' + (c.tickets === 0 ? 'INCLUDED' : plural(c.tickets).toUpperCase()) + '</span></div>' +
       '<span class="meta">K.' + esc(c.teacher) + ' · ' + esc(c.start) + ' - ' + esc(c.end) + ' · ' + c.booked + ' / ' + c.cap + ' booked</span>' +
       (c.names && c.names.length ? '<span class="meta" style="color:#6E5338">' + esc(c.names.join(', ')) + '</span>' : '');
-    if (c.mine) {
+    if (c.tickets === 0) {
+      h += c.mine ? '<div class="note mine">Booked · part of your 3-day class<span class="th">จองแล้ว (รวมในคลาส 3 วัน)</span></div>'
+                  : '<div class="note">Included in the 3-day class. Book it on the first day.<span class="th">รวมอยู่ในคลาส 3 วัน จองที่วันแรกค่ะ</span></div>';
+    } else if (c.mine) {
       h += '<div class="note mine">Booked<span class="th">จองแล้ว</span>' + (c.closed ? '' : ' · cancel until ' + esc(c.cutoff)) + '</div>';
       if (!c.closed) h += '<button class="btn ghost" data-cancel="' + esc(c.key) + '">CANCEL</button>';
     } else if (c.closed) {
@@ -410,7 +413,7 @@
     d.classes.forEach(function (c) { (byDay[c.day] = byDay[c.day] || []).push(c); });
     Object.keys(byDay).forEach(function (day) {
       h += '<section class="card"><span class="title">' + esc(day.toUpperCase()) + '</span><div class="list">' + byDay[day].map(function (c) {
-        return '<div class="item"><div><b>' + esc(c.start) + ' - ' + esc(c.end) + '</b><small>' + esc(c.title) + ' · K.' + esc(c.teacher) + '</small></div><span class="pill">' + plural(c.tickets) + '</span></div>';
+        return '<div class="item"><div><b>' + esc(c.start) + ' - ' + esc(c.end) + '</b><small>' + esc(c.title) + ' · K.' + esc(c.teacher) + '</small></div><span class="pill">' + (c.tickets === 0 ? 'Included' : plural(c.tickets)) + '</span></div>';
       }).join('') + '</div></section>';
     });
     return h + '<button class="btn" data-go="book">BOOK CLASS</button>';
