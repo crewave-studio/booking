@@ -406,7 +406,8 @@
     var h = '<article class="card' + (c.closed && !c.mine ? ' closed' : '') + '">' +
       '<div class="row"><span class="title">' + esc(c.start) + ' ' + esc(c.title) + '</span><span class="pill">' + (c.tickets === 0 ? 'INCLUDED' : plural(c.tickets).toUpperCase()) + '</span></div>' +
       '<span class="meta">K.' + esc(c.teacher) + ' · ' + esc(c.start) + ' - ' + esc(c.end) + ' · ' + c.booked + ' / ' + c.cap + ' booked</span>' +
-      '';
+      // Student names come only to teacher accounts (the server sends them for TEACHER role only).
+      (c.names && c.names.length ? '<span class="meta" style="color:#6E5338">' + esc(c.names.join(', ')) + '</span>' : '');
     if (c.tickets === 0) {
       h += c.mine ? '<div class="note mine">Booked · part of your 3-day class<span class="th">จองแล้ว (รวมในคลาส 3 วัน)</span></div>'
                   : '<div class="note">Included in the 3-day class. Book it on the first day.<span class="th">รวมอยู่ในคลาส 3 วัน จองที่วันแรกค่ะ</span></div>';
