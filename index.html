@@ -642,7 +642,7 @@
       '<h2 class="display" id="sheetTitle" style="font-size:18px;margin:0">' + (mode === 'book' ? 'Book this class?' : 'Cancel this booking?') + '</h2>' +
       '<div><div style="font-weight:500">' + esc(c.title) + ' · K.' + esc(c.teacher) + '</div><div>' + esc(c.day) + ' · ' + esc(c.start) + ' - ' + esc(c.end) + '</div></div>' +
       '<div class="box"><span>Tickets</span><span class="display" style="font-weight:600">' + d.tickets + ' → ' + after + '</span></div>' +
-      '<span style="font-size:12px;color:#6E5338">' + (mode === 'book' ? ((c.cancelClosed != null ? c.cancelClosed : c.closed) ? 'Late booking:<br>this cannot be cancelled.<span class="th">จองหลังปิดรับ<br>ยกเลิกไม่ได้</span>' : 'Free cancel until ' + esc(c.cutoff) + '.<span class="th">ยกเลิกฟรีก่อนเริ่ม 2 ชั่วโมง</span>') : 'Your tickets come back right away.<span class="th">ตั๋วจะคืนทันทีค่ะ</span>') + '</span>' +
+      '<span style="font-size:12px;color:#6E5338">' + (mode === 'book' ? ((c.cancelClosed != null ? c.cancelClosed : c.closed) ? 'Late booking: this cannot be cancelled.<span class="th">จองหลังปิดรับ ยกเลิกไม่ได้</span>' : 'Free cancel until ' + esc(c.cutoff) + '.<span class="th">ยกเลิกฟรีก่อนเริ่ม 2 ชั่วโมง</span>') : 'Your tickets come back right away.<span class="th">ตั๋วจะคืนทันทีค่ะ</span>') + '</span>' +
       '<button class="btn" id="okBtn">' + (mode === 'book' ? 'CONFIRM' : 'YES, CANCEL') + '</button>' +
       '<button class="btn ghost" id="noBtn">BACK</button>';
     applyLang($('sheet'));
