@@ -212,6 +212,8 @@
     NOT_BOOKED: 'This booking was not found.\nไม่พบการจองนี้ค่ะ',
     NICK_NOT_FOUND: 'We could not find this nickname. Please check the spelling or ask the studio.\nไม่พบชื่อเล่นนี้ กรุณาตรวจสอบหรือติดต่อสตูดิโอค่ะ',
     NICK_DUPLICATE: 'More than one student has this nickname. Please ask the studio to link your account.\nมีชื่อเล่นนี้มากกว่า 1 คน กรุณาติดต่อสตูดิโอค่ะ',
+    NEED_REALNAME: 'Another student uses this nickname too. Please type your real first name.\nมีนักเรียนใช้ชื่อเล่นนี้มากกว่า 1 คน กรุณาพิมพ์ชื่อจริงค่ะ',
+    REALNAME_NO_MATCH: 'We could not match this name. Send it to the studio in chat and we will link your account.\nไม่พบชื่อนี้ กรุณาส่งชื่อให้สตูดิโอทางแชท แล้วสตูดิโอจะเชื่อมบัญชีให้ค่ะ',
     NICK_TAKEN: 'This nickname is already linked to another LINE account. Please ask the studio.\nชื่อเล่นนี้เชื่อมกับ LINE อื่นแล้ว กรุณาติดต่อสตูดิโอค่ะ',
     EMPTY: 'Please type your nickname.\nกรุณาพิมพ์ชื่อเล่นค่ะ',
     CLASS_NOT_FOUND: 'This class is no longer available.\nไม่พบคลาสนี้แล้วค่ะ'
@@ -289,6 +291,8 @@
   function chatText(t) {
     if (LANG !== 'th') return t;
     if (CHAT_TH[t]) return CHAT_TH[t];
+    var lk = String(t).match(/^Hi CREWAVE! Please link my account\. Nickname: (.*?)(, real name: (.+))?$/);
+    if (lk) return 'สวัสดีค่ะ ช่วยเชื่อมบัญชีให้หน่อยค่ะ ชื่อเล่น: ' + lk[1] + (lk[3] ? ' ชื่อจริง: ' + lk[3] : '');
     var paid = String(t).match(/^I paid for (.+) \((\d+) tickets?, (.+)\)( for (.+))?\. Here is my slip:$/);
     if (paid) return 'โอนแล้วค่ะ ' + paid[1] + ' (' + paid[2] + ' ใบ, ' + paid[3] + ')' + (paid[5] ? ' ของ ' + paid[5] : '') + ' แนบสลิปค่ะ';
     var m = String(t).match(/^I want to buy (.+) \((\d+) tickets?, (.+)\)$/);
@@ -551,7 +555,11 @@
         '<button class="btn ghost" id="addStudent">+ ADD ANOTHER STUDENT<span class="th">เพิ่มนักเรียน</span></button></section>';
   }
 
-  function renderLink(err, adding, fromGuest) {
+  // prev = what the student typed before ({ nick, real }), kept when we ask for the real name.
+  function renderLink(err, adding, fromGuest, prev) {
+    prev = prev || {};
+    var askReal = err === 'NEED_REALNAME' || err === 'REALNAME_NO_MATCH';
+    var askChat = err === 'REALNAME_NO_MATCH' || err === 'NICK_DUPLICATE';
     document.body.classList.remove('loading');
     $('app').innerHTML =
       (adding || fromGuest ? '<div class="top"><button class="back" id="linkBack">' + svg('back', '#fff', 22) + 'BACK</button></div>' : '') +
@@ -562,24 +570,33 @@
       '<p style="margin:0">' + (adding ? 'Type the nickname of the other student (for example, your other child).<span class="th">พิมพ์ชื่อเล่นของนักเรียนอีกคน (เช่น ลูกอีกคน) ค่ะ</span>'
                                        : 'First time only: type the nickname you use at the studio.<span class="th">ครั้งแรกเท่านั้น: พิมพ์ชื่อเล่นที่ใช้ที่สตูดิโอค่ะ</span>') + '</p>' +
       '<label for="nick">Nickname<span class="th">ชื่อเล่น</span></label>' +
-      '<input id="nick" type="text" autocomplete="off" autocapitalize="off">' +
+      '<input id="nick" type="text" autocomplete="off" autocapitalize="off" value="' + esc(prev.nick || '') + '">' +
+      (askReal ? '<label for="real">Real first name<span class="th">ชื่อจริง</span></label>' +
+        '<input id="real" type="text" autocomplete="off" value="' + esc(prev.real || '') + '">' : '') +
       (err ? '<p class="err" style="white-space:pre-line;margin:0">' + esc(msgOf(err)) + '</p>' : '') +
-      '<button class="btn" id="linkBtn">' + (adding ? 'ADD STUDENT' : 'CONTINUE') + '</button></section>' +
+      '<button class="btn" id="linkBtn">' + (adding ? 'ADD STUDENT' : 'CONTINUE') + '</button>' +
+      (askChat ? '<button class="btn ghost" id="askBtn">SEND TO STUDIO IN CHAT<span class="th">ส่งให้สตูดิโอทางแชท</span></button>' : '') +
+      '</section>' +
       (adding ? '' : '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span class="display" style="font-weight:700;font-size:14px">NEW STUDENT?<span class="th">นักเรียนใหม่</span></span>' +
         '<span style="font-size:13px">Not registered yet? Chat with us, or look around first.<span class="th">ยังไม่ได้สมัคร? ทักแชทหรือดูข้อมูลก่อนได้ค่ะ</span></span>' +
         '<button class="btn" id="newBtn">I\'M NEW<span class="th">สมัครใหม่</span></button>' +
         '<button class="btn ghost" id="lookBtn">JUST LOOK AROUND<span class="th">ดูก่อน</span></button></section>') + '</div>';
     applyLang($('app'));
-    Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.onclick = function () { setLang(b.getAttribute('data-lang')); if (!state.data || !state.data.linked) renderLink(err, adding, fromGuest); }; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.onclick = function () { setLang(b.getAttribute('data-lang')); if (!state.data || !state.data.linked) renderLink(err, adding, fromGuest, { nick: $('nick').value, real: $('real') ? $('real').value : '' }); }; });
     if (adding || fromGuest) $('linkBack').onclick = function () { render(); };
     if (!adding) {
       $('newBtn').onclick = function () { chat(NEW_MSG); };
       $('lookBtn').onclick = function () { state.guest = true; try { localStorage.setItem('cw_guest', '1'); } catch (e) {} state.view = 'home'; render(); prefetch(); };
     }
+    if (askChat) $('askBtn').onclick = function () {
+      chat('Hi CREWAVE! Please link my account. Nickname: ' + $('nick').value.trim() + ($('real') && $('real').value.trim() ? ', real name: ' + $('real').value.trim() : ''));
+    };
+    if (askReal && !prev.real) setTimeout(function () { $('real').focus(); }, 50);
     $('linkBtn').onclick = function () {
       var b = this; b.disabled = true;
-      api('link', { nickname: $('nick').value }).then(function (j) {
-        if (!j.ok) { renderLink(j.error, adding); return; }
+      var typed = { nick: $('nick').value, real: $('real') ? $('real').value : '' };
+      api('link', { nickname: typed.nick, realname: typed.real }).then(function (j) {
+        if (!j.ok) { renderLink(j.error, adding, fromGuest, typed); return; }
         state.guest = false; try { localStorage.removeItem('cw_guest'); } catch (e) {}
         state.data = j; state.hist = null; prefetched = false; saveCache(j); state.view = 'home'; render(); prefetch();
         if (adding) toast('Added ' + j.nickname + '\nเพิ่มแล้วค่ะ');
