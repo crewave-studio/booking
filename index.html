@@ -207,14 +207,14 @@
   var MSG = {
     CLOSED: 'Booking is closed (2 hours before class).\nปิดรับจอง/ยกเลิกแล้ว (ก่อนเริ่มคลาส 2 ชั่วโมง)',
     FULL: 'This class is full.\nคลาสนี้เต็มแล้วค่ะ',
-    NOT_ENOUGH: 'Not enough tickets. Please buy more tickets.\nตั๋วไม่พอ กรุณาซื้อตั๋วเพิ่มค่ะ',
+    NOT_ENOUGH: 'Not enough tickets.\nPlease buy more tickets.\nตั๋วไม่พอ\nกรุณาซื้อตั๋วเพิ่มค่ะ',
     ALREADY: 'You already booked this class.\nคุณจองคลาสนี้แล้วค่ะ',
     NOT_BOOKED: 'This booking was not found.\nไม่พบการจองนี้ค่ะ',
-    NICK_NOT_FOUND: 'We could not find this nickname. Please check the spelling or ask the studio.\nไม่พบชื่อเล่นนี้ กรุณาตรวจสอบหรือติดต่อสตูดิโอค่ะ',
-    NICK_DUPLICATE: 'More than one student has this nickname. Please ask the studio to link your account.\nมีชื่อเล่นนี้มากกว่า 1 คน กรุณาติดต่อสตูดิโอค่ะ',
+    NICK_NOT_FOUND: 'We could not find this nickname.\nPlease check the spelling or ask the studio.\nไม่พบชื่อเล่นนี้\nกรุณาตรวจสอบหรือติดต่อสตูดิโอค่ะ',
+    NICK_DUPLICATE: 'More than one student has this nickname.\nPlease ask the studio to link your account.\nมีชื่อเล่นนี้มากกว่า 1 คน\nกรุณาติดต่อสตูดิโอค่ะ',
     NEED_REALNAME: 'Another student uses this nickname too.\nPlease type your real first name.\nมีนักเรียนใช้ชื่อเล่นนี้มากกว่า 1 คน\nกรุณาพิมพ์ชื่อจริงค่ะ',
-    REALNAME_NO_MATCH: 'We could not match this name. Send it to the studio in chat and we will link your account.\nไม่พบชื่อนี้ กรุณาส่งชื่อให้สตูดิโอทางแชท แล้วสตูดิโอจะเชื่อมบัญชีให้ค่ะ',
-    NICK_TAKEN: 'This nickname is already linked to another LINE account. Please ask the studio.\nชื่อเล่นนี้เชื่อมกับ LINE อื่นแล้ว กรุณาติดต่อสตูดิโอค่ะ',
+    REALNAME_NO_MATCH: 'We could not match this name.\nSend it to the studio in chat and we will link your account.\nไม่พบชื่อนี้\nกรุณาส่งชื่อให้สตูดิโอทางแชท แล้วสตูดิโอจะเชื่อมบัญชีให้ค่ะ',
+    NICK_TAKEN: 'This nickname is already linked to another LINE account.\nPlease ask the studio.\nชื่อเล่นนี้เชื่อมกับ LINE อื่นแล้ว\nกรุณาติดต่อสตูดิโอค่ะ',
     EMPTY: 'Please type your nickname.\nกรุณาพิมพ์ชื่อเล่นค่ะ',
     CLASS_NOT_FOUND: 'This class is no longer available.\nไม่พบคลาสนี้แล้วค่ะ'
   };
@@ -254,7 +254,7 @@
   }
   function msgOf(k) { return pick(MSG[k] || k); }
   var TILE_TH = { book: 'จองคลาส', mine: 'การจอง<br>ของฉัน', buy: 'ซื้อตั๋ว', promo: 'โปรโมชั่น', timetable: 'ตารางเรียน', teachers: 'ครูผู้สอน', history: 'ประวัติ', location: 'ที่ตั้ง' };
-  var TH = {"Included": "รวมแล้ว", "INCLUDED": "รวมแล้ว", "BOOK CLASS": "จองคลาส", "MY BOOKINGS": "การจองของฉัน", "BUY TICKETS": "ซื้อตั๋ว", "PROMOTION": "โปรโมชั่น", "TIMETABLE": "ตารางเรียน", "TEACHERS": "ครูผู้สอน", "HISTORY": "ประวัติ", "LOCATION": "ที่ตั้ง", "MEMBER CARD": "บัตรสมาชิก", "WEEKLY SCHEDULE": "ตารางเรียนประจำสัปดาห์", "APPLY NOW FOR AUDITION": "สมัครออดิชั่น", "FOLLOW US": "ติดตามเรา", "1:1 lesson · 60 min · 5 tickets.": "เรียนตัวต่อตัว 60 นาที ใช้ 5 ใบ", "Ask us for the teacher's free time.": "สอบถามเวลาว่างของครูทางแชทได้เลยค่ะ", "ADD STUDENT": "เพิ่มนักเรียน", "Add a student": "เพิ่มนักเรียน", "ASK ON LINE CHAT": "สอบถามข้อมูลเพิ่มเติมทาง LINE", "BACK": "กลับ", "HOME": "หน้าแรก", "BOOK": "จอง", "BUY": "ซื้อ", "CANCEL": "ยกเลิก", "CONFIRM": "ยืนยัน", "CONTINUE": "ต่อไป", "BUY ON LINE CHAT": "ซื้อผ่านแชท LINE", "CHAT WITH US": "แชทกับเรา", "OPEN GOOGLE MAPS": "เปิด Google Maps", "Bonus tickets work the same as normal tickets.": "ตั๋วโบนัสใช้ได้เหมือนตั๋วปกติ", "Book this class?": "จองคลาสนี้ไหมคะ?", "Cancel this booking?": "ยกเลิกการจองนี้ไหมคะ?", "Booking for": "จองให้", "CREWAVE STUDIO member": "สมาชิก CREWAVE STUDIO", "Dance": "เต้น", "Vocal": "ร้องเพลง", "Dance group class uses 1 ticket · Vocal group class uses 2 tickets · Private lesson (60 min) uses 5 tickets.": "คลาสเต้นกลุ่มใช้ 1 ใบ · คลาสร้องเพลงกลุ่มใช้ 2 ใบ · คลาสส่วนตัว (60 นาที) ใช้ 5 ใบ", "HOW TICKETS WORK": "วิธีใช้ตั๋ว", "Special classes (like X-MAS Collab) show the number of tickets on the class card.": "คลาสพิเศษ (เช่น X-MAS Collab) จะแสดงจำนวนตั๋วที่ใช้บนการ์ดคลาส", "Parents can add each child and book for them. Each child keeps their own tickets.": "ผู้ปกครองเพิ่มลูกแต่ละคนและจองให้ได้ ตั๋วของแต่ละคนแยกกันค่ะ", "New here? Chat with us to join. After you buy tickets, you can book classes here.": "นักเรียนใหม่ ทักแชทเพื่อสมัครได้เลยค่ะ ซื้อตั๋วแล้วจองคลาสที่นี่ได้ค่ะ", "Not registered yet? Chat with us, or look around first.": "ยังไม่ได้สมัคร? ทักแชทหรือดูข้อมูลก่อนได้ค่ะ", "Type the nickname of the other student (for example, your other child).": "พิมพ์ชื่อเล่นของนักเรียนอีกคน (เช่น ลูกอีกคน) ค่ะ", "Private lesson": "คลาสส่วนตัว", "Single ticket": "ตั๋วเดี่ยว", "This week": "สัปดาห์นี้", "Tickets": "ตั๋ว", "tickets": "ใบ", "Welcome": "ยินดีต้อนรับ", "Welcome to CREWAVE": "ยินดีต้อนรับสู่ CREWAVE", "Period of use: 1 month from purchase": "ใช้ได้ 1 เดือนนับจากวันซื้อ", "10 + 2 bonus · Period of use: 2 months from purchase": "10 + โบนัส 2 · ใช้ได้ 2 เดือนนับจากวันซื้อ", "12 tickets (10 + 2 bonus) · 2 months": "12 ใบ (10 + โบนัส 2) · 2 เดือน"};
+  var TH = {"Included": "รวมแล้ว", "INCLUDED": "รวมแล้ว", "BOOK CLASS": "จองคลาส", "MY BOOKINGS": "การจองของฉัน", "BUY TICKETS": "ซื้อตั๋ว", "PROMOTION": "โปรโมชั่น", "TIMETABLE": "ตารางเรียน", "TEACHERS": "ครูผู้สอน", "HISTORY": "ประวัติ", "LOCATION": "ที่ตั้ง", "MEMBER CARD": "บัตรสมาชิก", "WEEKLY SCHEDULE": "ตารางเรียนประจำสัปดาห์", "APPLY NOW FOR AUDITION": "สมัครออดิชั่น", "FOLLOW US": "ติดตามเรา", "1:1 lesson · 60 min · 5 tickets.": "เรียนตัวต่อตัว 60 นาที ใช้ 5 ใบ", "Ask us for the teacher's free time.": "สอบถามเวลาว่างของครูทางแชทได้เลยค่ะ", "ADD STUDENT": "เพิ่มนักเรียน", "Add a student": "เพิ่มนักเรียน", "ASK ON LINE CHAT": "สอบถามข้อมูลเพิ่มเติมทาง LINE", "BACK": "กลับ", "HOME": "หน้าแรก", "BOOK": "จอง", "BUY": "ซื้อ", "CANCEL": "ยกเลิก", "CONFIRM": "ยืนยัน", "CONTINUE": "ต่อไป", "BUY ON LINE CHAT": "ซื้อผ่านแชท LINE", "CHAT WITH US": "แชทกับเรา", "OPEN GOOGLE MAPS": "เปิด Google Maps", "Bonus tickets work the same as normal tickets.": "ตั๋วโบนัสใช้ได้เหมือนตั๋วปกติ", "Book this class?": "จองคลาสนี้ไหมคะ?", "Cancel this booking?": "ยกเลิกการจองนี้ไหมคะ?", "Booking for": "จองให้", "CREWAVE STUDIO member": "สมาชิก CREWAVE STUDIO", "Dance": "เต้น", "Vocal": "ร้องเพลง", "Dance group class uses 1 ticket": "คลาสเต้นกลุ่มใช้ 1 ใบ", "Vocal group class uses 2 tickets": "คลาสร้องเพลงกลุ่มใช้ 2 ใบ", "Private lesson (60 min) uses 5 tickets": "คลาสส่วนตัว (60 นาที) ใช้ 5 ใบ", "HOW TICKETS WORK": "วิธีใช้ตั๋ว", "Special classes (like X-MAS Collab) show the number of tickets on the class card.": "คลาสพิเศษ (เช่น X-MAS Collab) จะแสดงจำนวนตั๋วที่ใช้บนการ์ดคลาส", "Parents can add each child and book for them. Each child keeps their own tickets.": "ผู้ปกครองเพิ่มลูกแต่ละคนและจองให้ได้ ตั๋วของแต่ละคนแยกกันค่ะ", "New here? Chat with us to join. After you buy tickets, you can book classes here.": "นักเรียนใหม่ ทักแชทเพื่อสมัครได้เลยค่ะ ซื้อตั๋วแล้วจองคลาสที่นี่ได้ค่ะ", "Not registered yet? Chat with us, or look around first.": "ยังไม่ได้สมัคร? ทักแชทหรือดูข้อมูลก่อนได้ค่ะ", "Type the nickname of the other student (for example, your other child).": "พิมพ์ชื่อเล่นของนักเรียนอีกคน (เช่น ลูกอีกคน) ค่ะ", "Private lesson": "คลาสส่วนตัว", "Single ticket": "ตั๋วเดี่ยว", "This week": "สัปดาห์นี้", "Tickets": "ตั๋ว", "tickets": "ใบ", "Welcome": "ยินดีต้อนรับ", "Welcome to CREWAVE": "ยินดีต้อนรับสู่ CREWAVE", "Period of use: 1 month from purchase": "ใช้ได้ 1 เดือนนับจากวันซื้อ", "10 + 2 bonus · Period of use: 2 months from purchase": "10 + โบนัส 2 · ใช้ได้ 2 เดือนนับจากวันซื้อ", "12 tickets (10 + 2 bonus) · 2 months": "12 ใบ (10 + โบนัส 2) · 2 เดือน"};
   var TH_RX = [[/^(\d+) tickets? · (\d+) months?$/, "$1 ใบ · $2 เดือน"],[/^\+(\d+) tickets?$/, "+$1 ใบ"],[/^(\d+) (tickets?|TICKETS?)$/, "$1 ใบ"],[/^Expires (.+)$/, "หมดอายุ $1"],[/^Hi (.+)$/, "สวัสดี $1"],[/^(.*) · (\d+) \/ (\d+) booked$/, "$1 · จองแล้ว $2/$3"],[/^(Promotion [ABC]) · (\d+) tickets$/, "$1 · $2 ใบ"],[/^(.*) · booked on LINE$/, "$1 · จองผ่าน LINE"],[/^· cancel until (.+)$/, "· ยกเลิกได้ถึง $1"],[/^(.*) · exp (.+)$/, "$1 · หมดอายุ $2"]];
   function applyLang(root) {
     if (LANG !== 'th' || !root) return;
@@ -354,7 +354,7 @@
   function guestCard() {
     return '<section class="glass pad" style="display:flex;flex-direction:column;gap:12px" aria-label="Welcome">' +
       '<div class="display" style="font-weight:700;font-size:20px">Welcome to CREWAVE</div>' +
-      '<div style="font-size:14px">New here? Chat with us to join. After you buy tickets, you can book classes here.<span class="th">นักเรียนใหม่ ทักแชทเพื่อสมัครได้เลยค่ะ ซื้อตั๋วแล้วจองคลาสที่นี่ได้ค่ะ</span></div>' +
+      '<div style="font-size:14px">New here? Chat with us to join.<br>After you buy tickets,<br>you can book classes here.<span class="th">นักเรียนใหม่ ทักแชทเพื่อสมัครได้เลยค่ะ<br>ซื้อตั๋วแล้วจองคลาสที่นี่ได้ค่ะ</span></div>' +
       '<button class="btn" data-chat="' + esc(NEW_MSG) + '">I\'M NEW<span class="th">สมัครใหม่</span></button>' +
       '<button class="btn ghost" id="haveNick">I\'M A STUDENT<span class="th">มีชื่อในระบบแล้ว</span></button></section>';
   }
@@ -419,13 +419,13 @@
       // Student names come only to teacher accounts (the server sends them for TEACHER role only).
       (c.names && c.names.length ? '<span class="meta" style="color:#6E5338">' + esc(c.names.join(', ')) + '</span>' : '');
     if (c.tickets === 0) {
-      h += c.mine ? '<div class="note mine">Booked · part of your 3-day class<span class="th">จองแล้ว (รวมในคลาส 3 วัน)</span></div>'
-                  : '<div class="note">Included in the 3-day class. Book it on the first day.<span class="th">รวมอยู่ในคลาส 3 วัน จองที่วันแรกค่ะ</span></div>';
+      h += c.mine ? '<div class="note mine">Booked<br>Part of your 3-day class<span class="th">จองแล้ว<br>(รวมในคลาส 3 วัน)</span></div>'
+                  : '<div class="note">Included in the 3-day class.<br>Book it on the first day.<span class="th">รวมอยู่ในคลาส 3 วัน<br>จองที่วันแรกค่ะ</span></div>';
     } else if (c.mine) {
       h += '<div class="note mine">Booked<span class="th">จองแล้ว</span>' + (cc ? '' : ' · cancel until ' + esc(c.cutoff)) + '</div>';
       if (!cc) h += '<button class="btn ghost" data-cancel="' + esc(c.key) + '">CANCEL</button>';
     } else if (c.closed) {
-      h += '<div class="note">Closed · no bookings 2 hours before<span class="th">ปิดรับแล้ว (ไม่มีคนจอง)</span></div>';
+      h += '<div class="note">Closed<br>No bookings 2 hours before<span class="th">ปิดรับแล้ว<br>(ไม่มีคนจอง)</span></div>';
     } else if (full) {
       h += '<div class="note">Full<span class="th">คลาสเต็ม</span></div>';
     } else if (state.data.guest) {
@@ -435,7 +435,7 @@
       h += '<div class="note">Need ' + plural(c.tickets) + ' · you have ' + (Number(state.data.tickets) || 0) + '<span class="th">ตั๋วไม่พอค่ะ</span></div>' +
         '<button class="btn" data-go="buy">BUY TICKETS<span class="th">ซื้อตั๋ว</span></button>';
     } else {
-      if (cc) h += '<div class="note">Class is on · late booking cannot be cancelled<span class="th">คลาสเปิดแล้ว · จองตอนนี้ยกเลิกไม่ได้</span></div>';
+      if (cc) h += '<div class="note">Class is on<br>Late booking cannot be cancelled<span class="th">คลาสเปิดแล้ว<br>จองตอนนี้ยกเลิกไม่ได้</span></div>';
       h += '<button class="btn" data-book="' + esc(c.key) + '">BOOK</button>';
     }
     return h + '</article>';
@@ -453,7 +453,7 @@
       return '<button class="tab" role="tab" aria-pressed="' + (day === state.day) + '" data-day="' + day + '">' + esc(c.day.toUpperCase()) + '</button>';
     }).join('') + '</div>';
     d.classes.filter(function (c) { return c.date === state.day; }).forEach(function (c) { h += classCard(c); });
-    return h + '<p class="foot">Cancel up to 2 hours before class. If a class has no bookings 2 hours before, it is cancelled. If it has students, you can still book.<span class="th">ยกเลิกได้ถึง 2 ชั่วโมงก่อนเริ่มคลาส ถ้าไม่มีคนจอง คลาสจะถูกยกเลิก ถ้ามีคนจองแล้ว ยังจองเพิ่มได้</span></p>';
+    return h + '<p class="foot">Cancel up to 2 hours before class.<br>If a class has no bookings 2 hours before, it is cancelled.<br>If it has students, you can still book.<span class="th">ยกเลิกได้ถึง 2 ชั่วโมงก่อนเริ่มคลาส<br>ถ้าไม่มีคนจอง คลาสจะถูกยกเลิก<br>ถ้ามีคนจองแล้ว ยังจองเพิ่มได้</span></p>';
   }
 
   function viewMine(d) {
@@ -472,7 +472,7 @@
         '<span style="text-align:right;white-space:nowrap">' + (p.normal !== p.price ? '<span class="strike">' + money(p.normal) + '</span><br>' : '') + '<b class="display" style="font-size:16px">' + money(p.price) + '</b></span></div>' +
         '<button class="btn" data-pay="' + esc(p.code) + '">PAY WITH QR<span class="th">ชำระด้วย QR</span></button></div>';
     });
-    return h + '</div><p class="foot">Scan the QR, pay, then send the slip in LINE chat. We add your tickets after we check the slip.<span class="th">สแกน QR ชำระเงิน แล้วส่งสลิปทางแชท LINE สตูดิโอจะเพิ่มตั๋วให้หลังตรวจสลิป</span></p>';
+    return h + '</div><p class="foot">Scan the QR, pay, then send the slip in LINE chat.<br>We add your tickets after we check the slip.<span class="th">สแกน QR ชำระเงิน แล้วส่งสลิปทางแชท LINE<br>สตูดิโอจะเพิ่มตั๋วให้หลังตรวจสลิป</span></p>';
   }
 
   function viewPromo() {
@@ -482,11 +482,11 @@
         return '<div class="item"><div><b>' + esc(p.name) + ' · ' + plural(p.tickets) + '</b><small>' + (p.extra ? p.extra + ' · ' : '') + 'Period of use: ' + p.valid + ' from purchase</small></div><div style="text-align:right;white-space:nowrap;flex-shrink:0"><b>' + money(p.price) + '</b><small>' + p.save + '</small><small>(' + money(p.normal - p.price) + ')</small></div></div>';
       }).join('') + '</div></section>' +
       '<section class="card"><span class="title">HOW TICKETS WORK</span><ul class="tight">' +
-        '<li>1 ticket = 400 THB. Tickets work for both dance and vocal group classes.<span class="th">ตั๋วใช้ได้ทั้งคลาสเต้นและร้องเพลง</span></li>' +
-        '<li>Dance group class uses 1 ticket · Vocal group class uses 2 tickets · Private lesson (60 min) uses 5 tickets.</li>' +
+        '<li>1 ticket = 400 THB.<br>Tickets work for both dance and vocal group classes.<span class="th">ตั๋วใช้ได้ทั้งคลาสเต้นและร้องเพลง</span></li>' +
+        '<li>Dance group class uses 1 ticket<br>Vocal group class uses 2 tickets<br>Private lesson (60 min) uses 5 tickets</li>' +
         '<li>Special classes (like X-MAS Collab) show the number of tickets on the class card.</li>' +
         '<li>Bonus tickets work the same as normal tickets.</li>' +
-        '<li>Book and cancel up to 2 hours before class. If you book and do not come, the tickets are used.<span class="th">ไม่มาเรียนโดยไม่ยกเลิก ตั๋วจะถูกหักตามปกติ</span></li>' +
+        '<li>Book and cancel up to 2 hours before class.<br>If you book and do not come, the tickets are used.<span class="th">ไม่มาเรียนโดยไม่ยกเลิก ตั๋วจะถูกหักตามปกติ</span></li>' +
       '</ul></section>' +
       '<button class="btn" data-go="buy">BUY TICKETS</button>';
   }
@@ -557,7 +557,7 @@
       '<section class="card" style="align-items:center;text-align:center;gap:6px;padding:28px 16px"><span class="display" style="font-weight:700;font-size:26px">' + esc(d.nickname) + '</span><span class="meta">CREWAVE STUDIO member</span><span class="display" style="font-size:15px">' + esc(d.tickets) + ' tickets</span>' + (d.expiry ? '<span class="meta">Expires ' + esc(d.expiry) + '</span>' : '') + '</section>' +
       '<section class="card" style="gap:10px"><span class="title">Students on this LINE<span class="th">นักเรียนในบัญชีนี้</span></span>' +
         '<span class="meta">' + list.map(esc).join(' · ') + '</span>' +
-        '<span class="meta">Parents can add each child and book for them. Each child keeps their own tickets.<span class="th">ผู้ปกครองสามารถเพิ่มนักเรียนได้หลายคน ตั๋วเเยกของเเต่ละคนค่ะ</span></span>' +
+        '<span class="meta">Parents can add each child and book for them.<br>Each child keeps their own tickets.<span class="th">ผู้ปกครองสามารถเพิ่มนักเรียนได้หลายคน<br>ตั๋วเเยกของเเต่ละคนค่ะ</span></span>' +
         '<button class="btn ghost" id="addStudent">+ ADD ANOTHER STUDENT<span class="th">เพิ่มนักเรียน</span></button></section>';
   }
 
@@ -573,7 +573,7 @@
       '<div class="row" style="width:100%"><div class="logo"><b>CREWAVE</b><small>STUDIO</small></div>' + langBtn() + '</div>' +
       '<section class="glass pad" style="display:flex;flex-direction:column;gap:12px">' +
       '<h1 class="display" style="font-size:18px;margin:0">' + (adding ? 'Add a student' : 'Welcome') + '</h1>' +
-      '<p style="margin:0">' + (adding ? 'Type the nickname of the other student (for example, your other child).<span class="th">พิมพ์ชื่อเล่นของนักเรียนอีกคน (เช่น ลูกอีกคน) ค่ะ</span>'
+      '<p style="margin:0">' + (adding ? 'Type the nickname of the other student<br>(for example, your other child).<span class="th">พิมพ์ชื่อเล่นของนักเรียนอีกคน<br>(เช่น ลูกอีกคน) ค่ะ</span>'
                                        : 'First time only:<br>type the nickname you use at the studio.<span class="th">ครั้งแรกเท่านั้น:<br>พิมพ์ชื่อเล่นที่ใช้ที่สตูดิโอค่ะ</span>') + '</p>' +
       '<label for="nick">Nickname<span class="th">ชื่อเล่น</span></label>' +
       '<input id="nick" type="text" autocomplete="off" autocapitalize="off" value="' + esc(prev.nick || '') + '">' +
@@ -642,7 +642,7 @@
       '<h2 class="display" id="sheetTitle" style="font-size:18px;margin:0">' + (mode === 'book' ? 'Book this class?' : 'Cancel this booking?') + '</h2>' +
       '<div><div style="font-weight:500">' + esc(c.title) + ' · K.' + esc(c.teacher) + '</div><div>' + esc(c.day) + ' · ' + esc(c.start) + ' - ' + esc(c.end) + '</div></div>' +
       '<div class="box"><span>Tickets</span><span class="display" style="font-weight:600">' + d.tickets + ' → ' + after + '</span></div>' +
-      '<span style="font-size:12px;color:#6E5338">' + (mode === 'book' ? ((c.cancelClosed != null ? c.cancelClosed : c.closed) ? 'Late booking: this cannot be cancelled.<span class="th">จองหลังปิดรับ ยกเลิกไม่ได้</span>' : 'Free cancel until ' + esc(c.cutoff) + '.<span class="th">ยกเลิกฟรีก่อนเริ่ม 2 ชั่วโมง</span>') : 'Your tickets come back right away.<span class="th">ตั๋วจะคืนทันทีค่ะ</span>') + '</span>' +
+      '<span style="font-size:12px;color:#6E5338">' + (mode === 'book' ? ((c.cancelClosed != null ? c.cancelClosed : c.closed) ? 'Late booking:<br>this cannot be cancelled.<span class="th">จองหลังปิดรับ<br>ยกเลิกไม่ได้</span>' : 'Free cancel until ' + esc(c.cutoff) + '.<span class="th">ยกเลิกฟรีก่อนเริ่ม 2 ชั่วโมง</span>') : 'Your tickets come back right away.<span class="th">ตั๋วจะคืนทันทีค่ะ</span>') + '</span>' +
       '<button class="btn" id="okBtn">' + (mode === 'book' ? 'CONFIRM' : 'YES, CANCEL') + '</button>' +
       '<button class="btn ghost" id="noBtn">BACK</button>';
     applyLang($('sheet'));
