@@ -291,20 +291,20 @@
   function plural(n) { return n + (n > 1 ? ' tickets' : ' ticket'); }
   function open(url) { try { liff.openWindow({ url: url, external: true }); } catch (e) { location.href = url; } }
   var CHAT_TH = {
-    "I want to apply for the CREWAVE audition": 'สวัสดีค่ะ อยากสมัครออดิชั่น CREWAVE ค่ะ',
-    "I want to book a private lesson": 'สวัสดีค่ะ อยากจองคลาสส่วนตัวค่ะ',
-    "Hello CREWAVE": 'สวัสดีค่ะ CREWAVE',
-    "Hi CREWAVE! I'm new and I want to join a class. My name is ": 'สวัสดีค่ะ CREWAVE เป็นนักเรียนใหม่ อยากสมัครเรียนค่ะ ชื่อ '
+    "I want to apply for the CREWAVE audition": 'สวัสดีค่ะ/ครับ อยากสมัครออดิชั่น CREWAVE',
+    "I want to book a private lesson": 'สวัสดีค่ะ/ครับ อยากจองคลาสส่วนตัว',
+    "Hello CREWAVE": 'สวัสดีค่ะ/ครับ CREWAVE',
+    "Hi CREWAVE! I'm new and I want to join a class. My name is ": 'สวัสดีค่ะ/ครับ CREWAVE เป็นนักเรียนใหม่ อยากสมัครเรียน ชื่อ '
   };
   function chatText(t) {
     if (LANG !== 'th') return t;
     if (CHAT_TH[t]) return CHAT_TH[t];
     var lk = String(t).match(/^Hi CREWAVE! Please link my account\. Nickname: (.*?)(, real name: (.+))?$/);
-    if (lk) return 'สวัสดีค่ะ ช่วยเชื่อมบัญชีให้หน่อยค่ะ ชื่อเล่น: ' + lk[1] + (lk[3] ? ' ชื่อจริง: ' + lk[3] : '');
+    if (lk) return 'สวัสดีค่ะ/ครับ ช่วยเชื่อมบัญชีให้หน่อย ชื่อเล่น: ' + lk[1] + (lk[3] ? ' ชื่อจริง: ' + lk[3] : '');
     var paid = String(t).match(/^I paid for (.+) \((\d+) tickets?, (.+)\)( for (.+))?\. Here is my slip:$/);
-    if (paid) return 'โอนแล้วค่ะ ' + paid[1] + ' (' + paid[2] + ' ใบ, ' + paid[3] + ')' + (paid[5] ? ' ของ ' + paid[5] : '') + ' แนบสลิปค่ะ';
+    if (paid) return 'โอนแล้วค่ะ/ครับ ' + paid[1] + ' (' + paid[2] + ' ใบ, ' + paid[3] + ')' + (paid[5] ? ' ของ ' + paid[5] : '') + ' แนบสลิปด้านล่าง';
     var m = String(t).match(/^I want to buy (.+) \((\d+) tickets?, (.+)\)$/);
-    if (m) return 'สวัสดีค่ะ อยากซื้อ ' + m[1] + ' (' + m[2] + ' ใบ, ' + m[3] + ') ค่ะ';
+    if (m) return 'สวัสดีค่ะ/ครับ อยากซื้อ ' + m[1] + ' (' + m[2] + ' ใบ, ' + m[3] + ')';
     return t;
   }
   function chat(text) {
