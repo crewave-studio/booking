@@ -520,7 +520,7 @@
     var im = (ws.images || [])[0];
     return '<div class="top"><button class="back" data-go="home">' + svg('back', '#fff', 22) + 'HOME</button><span class="wk">' + esc(ws.week || '') + '</span></div>' +
       (im ? '<figure class="poster"><img alt="Weekly schedule" src="' + esc(im.url) + '" style="background:url(' + esc(thumb(im.url, 240)) + ') center/cover"></figure>'
-          : '<section class="glass pad">The new schedule comes out every Wednesday.<span class="th">ตารางเรียนใหม่อัปเดตทุกวันพุธ</span></section>') +
+          : '<section class="glass pad">New schedule every Wednesday.<span class="th">ตารางเรียนใหม่อัปเดตทุกวันพุธ</span></section>') +
       '<div class="pbar"><button class="btn" data-go="book">BOOK CLASS<span class="th">จองคลาส</span></button></div>';
   }
 
