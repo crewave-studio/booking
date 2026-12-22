@@ -437,7 +437,7 @@
       h += '<div class="note">Need ' + plural(c.tickets) + ' · you have ' + (Number(state.data.tickets) || 0) + '<span class="th">ตั๋วไม่พอ</span></div>' +
         '<button class="btn" data-go="buy">BUY TICKETS<span class="th">ซื้อตั๋ว</span></button>';
     } else {
-      if (cc) h += '<div class="note">Class is on · late booking cannot be cancelled<span class="th">คลาสเปิดแล้ว · จองตอนนี้จะยกเลิกไม่ได้</span></div>';
+      if (cc) h += '<div class="note">Class is on · late booking cannot be cancelled<span class="th">คลาสเปิดแล้ว · จองตอนนี้จะไม่สามารถยกเลิกคลาสได้</span></div>';
       h += '<button class="btn" data-book="' + esc(c.key) + '">BOOK</button>';
     }
     return h + '</article>';
