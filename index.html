@@ -362,7 +362,7 @@
     return '<section class="glass pad" style="display:flex;flex-direction:column;gap:12px" aria-label="Welcome">' +
       '<div class="display" style="font-weight:700;font-size:20px">Welcome to CREWAVE</div>' +
       '<div style="font-size:14px">New here? Chat with us to join.<br>After you buy tickets,<br>you can book classes here.<span class="th">นักเรียนใหม่ กรุณาสมัครผ่านแชท LINE<br>เมื่อซื้อตั๋วแล้ว สามารถจองคลาสได้ที่หน้านี้</span></div>' +
-      '<button class="btn" data-chat="' + esc(NEW_MSG) + '">I\'M NEW<span class="th">สมัครใหม่</span></button>' +
+      '<button class="btn" data-chat="' + esc(NEW_MSG) + '">I\'M NEW<span class="th">สมัครเลย</span></button>' +
       '<button class="btn ghost" id="haveNick">I\'M A STUDENT<span class="th">มีชื่อในระบบแล้ว</span></button></section>';
   }
 
@@ -437,7 +437,7 @@
       h += '<div class="note">Full<span class="th">คลาสเต็ม</span></div>';
     } else if (state.data.guest) {
       h += '<div class="note">Join the studio to book<span class="th">กรุณาสมัครก่อนจอง</span></div>' +
-        '<button class="btn" data-chat="' + esc(NEW_MSG) + '">I\'M NEW<span class="th">สมัครใหม่</span></button>';
+        '<button class="btn" data-chat="' + esc(NEW_MSG) + '">I\'M NEW<span class="th">สมัครเลย</span></button>';
     } else if ((Number(state.data.tickets) || 0) < c.tickets) {
       h += '<div class="note">Need ' + plural(c.tickets) + ' · you have ' + (Number(state.data.tickets) || 0) + '<span class="th">ตั๋วไม่เพียงพอ</span></div>' +
         '<button class="btn" data-go="buy">BUY TICKETS<span class="th">ซื้อตั๋ว</span></button>';
@@ -597,7 +597,7 @@
       '</section>' +
       (adding ? '' : '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span class="display" style="font-weight:700;font-size:14px">NEW STUDENT?<span class="th">นักเรียนใหม่</span></span>' +
         '<span style="font-size:13px">Not registered yet?<br>Chat with us, or look around first.<span class="th">ยังไม่ได้สมัคร?<br>สอบถามทางแชท หรือดูข้อมูลก่อนได้</span></span>' +
-        '<button class="btn" id="newBtn">I\'M NEW<span class="th">สมัครใหม่</span></button>' +
+        '<button class="btn" id="newBtn">I\'M NEW<span class="th">สมัครเลย</span></button>' +
         '<button class="btn ghost" id="lookBtn">JUST LOOK AROUND<span class="th">ดูข้อมูล</span></button></section>') + '</div>';
     applyLang($('app'));
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.onclick = function () { setLang(b.getAttribute('data-lang')); if (!state.data || !state.data.linked) renderLink(err, adding, fromGuest, { nick: $('nick').value, real: $('real') ? $('real').value : '' }); }; });
