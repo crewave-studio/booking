@@ -217,7 +217,7 @@
     NOT_BOOKED: 'This booking was not found.\nไม่พบการจองนี้',
     NICK_NOT_FOUND: 'We could not find this nickname.\nPlease check the spelling or ask the studio.\nไม่พบชื่อเล่นนี้\nกรุณาตรวจสอบตัวสะกด หรือติดต่อสตูดิโอ',
     NICK_DUPLICATE: 'More than one student has this nickname.\nPlease ask the studio to link your account.\nมีนักเรียนใช้ชื่อเล่นนี้มากกว่า 1 คน\nกรุณาติดต่อสตูดิโอ',
-    NEED_REALNAME: 'Another student uses this nickname too.\nPlease type your real first name.\nมีนักเรียนใช้ชื่อเล่นนี้มากกว่า 1 คน\nกรุณาพิมพ์ชื่อจริง',
+    NEED_REALNAME: 'Another student uses this nickname too.\nPlease type your first name.\nมีนักเรียนใช้ชื่อเล่นนี้มากกว่า 1 คน\nกรุณาพิมพ์ชื่อจริง',
     REALNAME_NO_MATCH: 'We could not match this name.\nSend it to the studio in chat and we will link your account.\nไม่พบชื่อนี้ในระบบ\nกรุณาส่งชื่อให้สตูดิโอทางแชท เพื่อเชื่อมบัญชี',
     NICK_TAKEN: 'This nickname is already linked to another LINE account.\nPlease ask the studio.\nชื่อเล่นนี้เชื่อมกับบัญชี LINE อื่นแล้ว\nกรุณาติดต่อสตูดิโอ',
     EMPTY: 'Please type your nickname.\nกรุณาพิมพ์ชื่อเล่น',
@@ -589,7 +589,7 @@
                                        : 'First time only:<br>type the nickname you use at the studio.<span class="th">ครั้งแรกเท่านั้น:<br>กรุณาพิมพ์ชื่อเล่นที่ใช้ในสตูดิโอ</span>') + '</p>' +
       '<label for="nick">Nickname<span class="th">ชื่อเล่น</span></label>' +
       '<input id="nick" type="text" autocomplete="off" autocapitalize="off" value="' + esc(prev.nick || '') + '">' +
-      (askReal ? '<label for="real">Real first name<span class="th">ชื่อจริง</span></label>' +
+      (askReal ? '<label for="real">First name<span class="th">ชื่อจริง</span></label>' +
         '<input id="real" type="text" autocomplete="off" value="' + esc(prev.real || '') + '">' : '') +
       (err ? '<p class="err" style="white-space:pre-line;margin:0">' + esc(msgOf(err)) + '</p>' : '') +
       '<button class="btn" id="linkBtn">' + (adding ? 'ADD STUDENT' : 'CONTINUE') + '</button>' +
