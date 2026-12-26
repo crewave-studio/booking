@@ -182,7 +182,7 @@
 </head>
 <body class="loading">
 <main class="wrap" id="app">
-  <div class="loader"><div class="logo"><b>CREWAVE</b><small>STUDIO</small></div><small class="l">LOADING</small></div>
+  <div class="loader"><div class="logo"><b>CREWAVE</b><small>STUDIO</small></div><small class="l" id="loadTxt">LOADING</small></div>
 </main>
 <div class="sheet-bg" id="sheetBg" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet" id="sheet"></div>
@@ -257,6 +257,8 @@
   var LANG = (function () { try { var l = localStorage.getItem('cw_lang'); if (l) return l; } catch (e) {} return /^th/i.test(navigator.language || '') ? 'th' : 'en'; })();
   var LANG_SET = (function () { try { return !!localStorage.getItem('cw_lang'); } catch (e) { return false; } })();
   document.documentElement.lang = LANG;
+  function loadText() { var el = document.getElementById('loadTxt'); if (!el) return; el.textContent = LANG === 'th' ? 'กำลังโหลด' : 'LOADING'; el.style.letterSpacing = LANG === 'th' ? '.02em' : ''; }
+  loadText();
   function setLang(l) { LANG = l; LANG_SET = true; try { localStorage.setItem('cw_lang', l); } catch (e) {} document.documentElement.lang = l; render(); }
   // "English lines\nThai lines": the Thai part starts at the first line with Thai letters (both parts may have several lines).
   function pick(t) {
@@ -267,8 +269,8 @@
   }
   function msgOf(k) { return pick(MSG[k] || k); }
   var TILE_TH = { book: 'จองคลาส', mine: 'การจอง<br>ของฉัน', buy: 'ซื้อตั๋ว', promo: 'โปรโมชั่น', timetable: 'ตารางเรียน', teachers: 'ครูผู้สอน', history: 'ประวัติ', location: 'ที่ตั้ง' };
-  var TH = {"10 + 2 bonus": "10 แถม 2", "Included": "รวมแล้ว", "INCLUDED": "รวมแล้ว", "BOOK CLASS": "จองคลาส", "MY BOOKINGS": "การจองของฉัน", "BUY TICKETS": "ซื้อตั๋ว", "PROMOTION": "โปรโมชั่น", "TIMETABLE": "ตารางเรียน", "TEACHERS": "ครูผู้สอน", "HISTORY": "ประวัติ", "LOCATION": "ที่ตั้ง", "MEMBER CARD": "บัตรสมาชิก", "WEEKLY SCHEDULE": "ตารางเรียนประจำสัปดาห์", "APPLY NOW FOR AUDITION": "สมัครออดิชั่น", "FOLLOW US": "ติดตามเรา", "1:1 class · 60 min · 5 tickets.": "เรียนตัวต่อตัว 60 นาที ใช้ตั๋ว 5 ใบ", "Ask us for the teacher's free time.": "สอบถามเวลาว่างของครูได้ทางแชท", "ADD STUDENT": "เพิ่มนักเรียน", "Add a student": "เพิ่มนักเรียน", "ASK ON LINE CHAT": "สอบถามข้อมูลเพิ่มเติมทาง LINE", "BACK": "กลับ", "HOME": "หน้าแรก", "BOOK": "จอง", "BUY": "ซื้อ", "CANCEL": "ยกเลิก", "CONFIRM": "ยืนยัน", "CONTINUE": "ต่อไป", "BUY ON LINE CHAT": "ซื้อผ่านแชท LINE", "CHAT WITH US": "แชทกับเรา", "OPEN GOOGLE MAPS": "เปิด Google Maps", "Bonus tickets work the same as normal tickets.": "ตั๋วแถมใช้ได้เหมือนตั๋วปกติ", "Book this class?": "ต้องการจองคลาสนี้หรือไม่?", "Cancel this booking?": "ต้องการยกเลิกการจองนี้หรือไม่?", "YES, CANCEL": "ใช่ ยกเลิก", "Booking for": "จองให้", "CREWAVE STUDIO member": "สมาชิก CREWAVE STUDIO", "Dance": "เต้น", "Vocal": "ร้องเพลง", "Dance group class uses 1 ticket": "คลาสเต้นกลุ่มใช้ตั๋ว 1 ใบ", "Vocal group class uses 2 tickets": "คลาสร้องเพลงกลุ่มใช้ตั๋ว 2 ใบ", "Private class (60 min) uses 5 tickets": "คลาสส่วนตัว (60 นาที) ใช้ตั๋ว 5 ใบ", "HOW TICKETS WORK": "วิธีใช้ตั๋ว", "Special classes (like X-MAS Collab) show the number of tickets on the class card.": "คลาสพิเศษ (เช่น X-MAS Collab) จะแสดงจำนวนตั๋วที่ใช้ไว้บนการ์ดคลาส", "Parents can add each child and book for them. Each child keeps their own tickets.": "ผู้ปกครองสามารถเพิ่มรายชื่อนักเรียนได้หลายคน โดยจำนวนตั๋วจะถูกคำนวณแยกตามแต่ละคน", "New here? Chat with us to join. After you buy tickets, you can book classes here.": "นักเรียนใหม่ กรุณาสมัครผ่านแชท LINE เมื่อซื้อตั๋วแล้ว สามารถจองคลาสได้ที่หน้านี้", "Not registered yet? Chat with us, or look around first.": "ยังไม่ได้สมัคร? สอบถามทางแชท หรือดูข้อมูลก่อนได้", "Type the nickname of the other student (for example, your other child).": "กรุณาพิมพ์ชื่อเล่นของนักเรียนอีกคน", "Private class": "คลาสส่วนตัว", "Single ticket": "ตั๋วเดี่ยว", "This week": "สัปดาห์นี้", "Tickets": "ตั๋ว", "tickets": "ใบ", "Welcome": "ยินดีต้อนรับ", "Welcome to CREWAVE": "ยินดีต้อนรับสู่ CREWAVE", "Period of use: 1 month from purchase": "ระยะเวลาใช้งาน 1 เดือนนับจากวันซื้อ", "10 + 2 bonus · Period of use: 2 months from purchase": "10 แถม 2 · ระยะเวลาใช้งาน 2 เดือนนับจากวันซื้อ", "12 tickets (10 + 2 bonus) · 2 months": "12 ใบ (10 แถม 2) · 2 เดือน"};
-  var TH_RX = [[/^exp (.+)$/, "หมดอายุ $1"],[/^(\d+) tickets? · (\d+) months?$/, "$1 ใบ · $2 เดือน"],[/^\+(\d+) tickets?$/, "+$1 ใบ"],[/^(\d+) (tickets?|TICKETS?)$/, "$1 ใบ"],[/^Expires (.+)$/, "หมดอายุ $1"],[/^Hi (.+)$/, "สวัสดี $1"],[/^(.*) · (\d+) \/ (\d+) booked$/, "$1 · จองแล้ว $2/$3"],[/^(Promotion [ABC]) · (\d+) tickets$/, "$1 · $2 ใบ"],[/^(.*) · booked on LINE$/, "$1 · จองผ่าน LINE"],[/^· cancel until (.+)$/, "· ยกเลิกได้ถึง $1"],[/^(.*) · exp (.+)$/, "$1 · หมดอายุ $2"]];
+  var TH = {"BOOK YOUR NEXT CLASS": "จองคลาสถัดไป", "Loading…": "กำลังโหลด…", "10 + 2 bonus": "10 แถม 2", "Included": "รวมแล้ว", "INCLUDED": "รวมแล้ว", "BOOK CLASS": "จองคลาส", "MY BOOKINGS": "การจองของฉัน", "BUY TICKETS": "ซื้อตั๋ว", "PROMOTION": "โปรโมชั่น", "TIMETABLE": "ตารางเรียน", "TEACHERS": "ครูผู้สอน", "HISTORY": "ประวัติ", "LOCATION": "ที่ตั้ง", "MEMBER CARD": "บัตรสมาชิก", "WEEKLY SCHEDULE": "ตารางเรียนประจำสัปดาห์", "APPLY NOW FOR AUDITION": "สมัครออดิชั่น", "FOLLOW US": "ติดตามเรา", "1:1 class · 60 min · 5 tickets.": "เรียนตัวต่อตัว 60 นาที ใช้ตั๋ว 5 ใบ", "Ask us for the teacher's free time.": "สอบถามเวลาว่างของครูได้ทางแชท", "ADD STUDENT": "เพิ่มนักเรียน", "Add a student": "เพิ่มนักเรียน", "ASK ON LINE CHAT": "สอบถามข้อมูลเพิ่มเติมทาง LINE", "BACK": "กลับ", "HOME": "หน้าแรก", "BOOK": "จอง", "BUY": "ซื้อ", "CANCEL": "ยกเลิก", "CONFIRM": "ยืนยัน", "CONTINUE": "ต่อไป", "BUY ON LINE CHAT": "ซื้อผ่านแชท LINE", "CHAT WITH US": "แชทกับเรา", "OPEN GOOGLE MAPS": "เปิด Google Maps", "Bonus tickets work the same as normal tickets.": "ตั๋วแถมใช้ได้เหมือนตั๋วปกติ", "Book this class?": "ต้องการจองคลาสนี้หรือไม่?", "Cancel this booking?": "ต้องการยกเลิกการจองนี้หรือไม่?", "YES, CANCEL": "ใช่ ยกเลิก", "Booking for": "จองให้", "CREWAVE STUDIO member": "สมาชิก CREWAVE STUDIO", "Dance": "เต้น", "Vocal": "ร้องเพลง", "Dance group class uses 1 ticket": "คลาสเต้นกลุ่มใช้ตั๋ว 1 ใบ", "Vocal group class uses 2 tickets": "คลาสร้องเพลงกลุ่มใช้ตั๋ว 2 ใบ", "Private class (60 min) uses 5 tickets": "คลาสส่วนตัว (60 นาที) ใช้ตั๋ว 5 ใบ", "HOW TICKETS WORK": "วิธีใช้ตั๋ว", "Special classes (like X-MAS Collab) show the number of tickets on the class card.": "คลาสพิเศษ (เช่น X-MAS Collab) จะแสดงจำนวนตั๋วที่ใช้ไว้บนการ์ดคลาส", "Parents can add each child and book for them. Each child keeps their own tickets.": "ผู้ปกครองสามารถเพิ่มรายชื่อนักเรียนได้หลายคน โดยจำนวนตั๋วจะถูกคำนวณแยกตามแต่ละคน", "New here? Chat with us to join. After you buy tickets, you can book classes here.": "นักเรียนใหม่ กรุณาสมัครผ่านแชท LINE เมื่อซื้อตั๋วแล้ว สามารถจองคลาสได้ที่หน้านี้", "Not registered yet? Chat with us, or look around first.": "ยังไม่ได้สมัคร? สอบถามทางแชท หรือดูข้อมูลก่อนได้", "Type the nickname of the other student (for example, your other child).": "กรุณาพิมพ์ชื่อเล่นของนักเรียนอีกคน", "Private class": "คลาสส่วนตัว", "Single ticket": "ตั๋วเดี่ยว", "This week": "สัปดาห์นี้", "Tickets": "ตั๋ว", "tickets": "ใบ", "Welcome": "ยินดีต้อนรับ", "Welcome to CREWAVE": "ยินดีต้อนรับสู่ CREWAVE", "Period of use: 1 month from purchase": "ระยะเวลาใช้งาน 1 เดือนนับจากวันซื้อ", "10 + 2 bonus · Period of use: 2 months from purchase": "10 แถม 2 · ระยะเวลาใช้งาน 2 เดือนนับจากวันซื้อ", "12 tickets (10 + 2 bonus) · 2 months": "12 ใบ (10 แถม 2) · 2 เดือน"};
+  var TH_RX = [[/^SAVE (\d+)%$/, "ลด $1%"],[/^exp (.+)$/, "หมดอายุ $1"],[/^(\d+) tickets? · (\d+) months?$/, "$1 ใบ · $2 เดือน"],[/^\+(\d+) tickets?$/, "+$1 ใบ"],[/^(\d+) (tickets?|TICKETS?)$/, "$1 ใบ"],[/^Expires (.+)$/, "หมดอายุ $1"],[/^Hi (.+)$/, "สวัสดี $1"],[/^(.*) · (\d+) \/ (\d+) booked$/, "$1 · จองแล้ว $2/$3"],[/^(Promotion [ABC]) · (\d+) tickets$/, "$1 · $2 ใบ"],[/^(.*) · booked on LINE$/, "$1 · จองผ่าน LINE"],[/^· cancel until (.+)$/, "· ยกเลิกได้ถึง $1"],[/^(.*) · exp (.+)$/, "$1 · หมดอายุ $2"]];
   function applyLang(root) {
     if (LANG !== 'th' || !root) return;
     Array.prototype.forEach.call(root.querySelectorAll('.th'), function (sp) {
@@ -337,7 +339,7 @@
     return fetch(CFG.api + '?' + q.toString()).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok && j.error === 'LOGIN_EXPIRED') {
         if (!sessionStorage.getItem('cw_relog')) { sessionStorage.setItem('cw_relog', '1'); liff.logout(); liff.login(); throw new Error('relogin'); }
-        throw new Error('LINE login failed. Please close this page and open it again from the menu.');
+        throw new Error(LANG === 'th' ? 'เข้าสู่ระบบ LINE ไม่สำเร็จ กรุณาปิดหน้านี้ แล้วเปิดใหม่จากเมนู' : 'LINE login failed. Please close this page and open it again from the menu.');
       }
       sessionStorage.removeItem('cw_relog');
       return j;
@@ -732,7 +734,7 @@
 
   function saveCache(j) { try { localStorage.setItem('cw_me', JSON.stringify(j)); if (j.nickname) { state.nick = j.nickname; localStorage.setItem('cw_nick', j.nickname); } } catch (e) {} }
   function loadCache() { try { return JSON.parse(localStorage.getItem('cw_me') || 'null'); } catch (e) { return null; } }
-  function syncing(on) { var el = $('syncBadge'); if (on && !el) { el = document.createElement('div'); el.id = 'syncBadge'; el.className = 'syncing'; el.textContent = 'Updating…'; document.body.appendChild(el); } if (!on && el) el.remove(); }
+  function syncing(on) { var el = $('syncBadge'); if (on && !el) { el = document.createElement('div'); el.id = 'syncBadge'; el.className = 'syncing'; el.textContent = LANG === 'th' ? 'กำลังอัปเดต…' : 'Updating…'; document.body.appendChild(el); } if (!on && el) el.remove(); }
   var prefetched = false;
   function prefetch() {
     if (prefetched) return; prefetched = true;
@@ -747,7 +749,7 @@
   if (cached && cached.linked) { state.data = cached; render(); syncing(true); }
   initP = liff.init({ liffId: CFG.liffId });
   initP.then(function () {
-    try { if (!LANG_SET && liff.getLanguage) { var ll = /^th/i.test(liff.getLanguage() || '') ? 'th' : 'en'; if (ll !== LANG) { LANG = ll; document.documentElement.lang = ll; } } } catch (e) {}
+    try { if (!LANG_SET && liff.getLanguage) { var ll = /^th/i.test(liff.getLanguage() || '') ? 'th' : 'en'; if (ll !== LANG) { LANG = ll; document.documentElement.lang = ll; loadText(); } } } catch (e) {}
     if (!liff.isLoggedIn()) { liff.login(); return; }
     var p = new URLSearchParams(location.search);
     if (p.get('view')) state.view = p.get('view');
