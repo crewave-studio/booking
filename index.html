@@ -550,7 +550,7 @@
       (x.attendance.length ? x.attendance.map(function (a) {
         var sign = a.kind === 'CLASS' ? '-' + a.tickets : (/^EXPIRE/.test(a.kind) || /^expire/i.test(a.what || '') ? 'expired ' + a.tickets + '<span class="th">หมดอายุ ' + a.tickets + '</span>' : 'refund ' + a.tickets + '<span class="th">คืน ' + a.tickets + '</span>');
         return '<div class="item"><div><b>' + esc(a.kind === 'CLASS' ? capWords(a.what) : a.what) + '</b><small>' + esc(a.date) + (a.line ? ' · booked on LINE' : '') + '</small></div><span>' + sign + '</span></div>';
-      }).join('') : '<span class="meta">No classes yet.</span>') + '</div></section>';
+      }).join('') : '<span class="meta">No classes yet.<span class="th">ยังไม่มีคลาส</span></span>') + '</div></section>';
     h += '<section class="card"><span class="title">PURCHASES<span class="th">การซื้อ</span></span><div class="list">' +
       (x.purchases.length ? x.purchases.map(function (p) {
         return '<div class="item"><div><b>+' + plural(p.tickets) + '</b><small>' + esc(p.date) + (p.detail ? ' · ' + esc(p.detail) : '') + (p.expiry ? '<br>exp ' + esc(p.expiry) : '') + '</small></div><span style="white-space:nowrap">' + (p.price ? money(Math.round(p.price)) : '') + '</span></div>';
