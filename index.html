@@ -175,6 +175,8 @@
   .btn .th, .tab .th { font-family: 'Prompt', system-ui, sans-serif; letter-spacing: 0; }
   #toast { white-space: pre-line; }
 
+  .agree { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; font-weight: 400; line-height: 1.5; }
+  .agree input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: #F04B00; }
   .rules { margin: 4px 6px 0; padding-left: 18px; font-size: 12.5px; line-height: 1.55; text-align: left; display: flex; flex-direction: column; gap: 9px; }
   .note, .msg, .err, .card p, .glass p { text-wrap: balance; }
   html[lang="th"] .en { display: none; }
@@ -232,6 +234,18 @@
     REALNAME_NO_MATCH: 'We could not match this name.\nSend it to the studio in chat\nand we will link your account.\nไม่พบชื่อนี้ในระบบ\nกรุณาส่งชื่อให้สตูดิโอทางแชท เพื่อเชื่อมบัญชี',
     NICK_TAKEN: 'This nickname is already linked to another LINE account.\nPlease ask the studio.\nชื่อเล่นนี้เชื่อมกับบัญชี LINE อื่นแล้ว\nกรุณาติดต่อสตูดิโอ',
     EMPTY: 'Please type your nickname.\nกรุณาพิมพ์ชื่อเล่น',
+    REG_NAME: 'Please type your full name and nickname.\nกรุณากรอกชื่อ-นามสกุลและชื่อเล่น',
+    REG_YEAR: 'Please check your birth year.\nกรุณาตรวจสอบปีเกิด',
+    REG_PHONE: 'Please check your phone number.\nกรุณาตรวจสอบเบอร์โทรศัพท์',
+    REG_GUARDIAN: 'Please add the phone number of a parent or guardian.\nกรุณากรอกเบอร์โทรศัพท์ผู้ปกครอง',
+    REG_SOURCE: 'Please choose how you found us.\nกรุณาเลือกช่องทางที่รู้จักเรา',
+    REG_CONSENT: 'Please tick the box to agree.\nกรุณาทำเครื่องหมายเพื่อให้ความยินยอม',
+    REG_MANY: 'You already have 5 requests waiting.\nมีคำขอที่รออยู่แล้ว 5 รายการ',
+    REG_TAKEN: 'This nickname is already used. Please change it.\nชื่อเล่นนี้มีผู้ใช้แล้ว กรุณาเปลี่ยน',
+    REG_GONE: 'This request was already handled.\nคำขอนี้ดำเนินการแล้ว',
+    REG_NO_ROW: 'No empty row in Student Directory.\nไม่มีแถวว่างใน Student Directory',
+    NOT_ALLOWED: 'This page is for the studio only.\nหน้านี้สำหรับสตูดิโอเท่านั้น',
+    NET: 'Network error. Please try again.\nการเชื่อมต่อมีปัญหา กรุณาลองอีกครั้ง',
     CLASS_NOT_FOUND: 'This class is no longer available.\nไม่พบคลาสนี้'
   };
 
@@ -272,8 +286,8 @@
   }
   function msgOf(k) { return pick(MSG[k] || k); }
   var TILE_TH = { book: 'จองคลาส', mine: 'การจอง<br>ของฉัน', buy: 'ซื้อตั๋ว', promo: 'โปรโมชั่น', timetable: 'ตารางเรียน', teachers: 'ครูผู้สอน', history: 'ประวัติ', location: 'ที่ตั้ง' };
-  var TH = {"BOOK YOUR NEXT CLASS": "จองคลาสถัดไป", "Loading…": "กำลังโหลด…", "10 + 2 bonus": "10 แถม 2", "Included": "รวมแล้ว", "INCLUDED": "รวมแล้ว", "BOOK CLASS": "จองคลาส", "MY BOOKINGS": "การจองของฉัน", "BUY TICKETS": "ซื้อตั๋ว", "PROMOTION": "โปรโมชั่น", "TIMETABLE": "ตารางเรียน", "TEACHERS": "ครูผู้สอน", "HISTORY": "ประวัติ", "LOCATION": "ที่ตั้ง", "MEMBER CARD": "บัตรสมาชิก", "WEEKLY SCHEDULE": "ตารางเรียนประจำสัปดาห์", "APPLY NOW FOR AUDITION": "สมัครออดิชั่น", "FOLLOW US": "ติดตามเรา", "1:1 class · 60 min · 5 tickets.": "เรียนตัวต่อตัว 60 นาที ใช้ตั๋ว 5 ใบ",  "ADD STUDENT": "เพิ่มนักเรียน", "Add a student": "เพิ่มนักเรียน", "ASK ON LINE CHAT": "สอบถามข้อมูลเพิ่มเติมทาง LINE", "BACK": "กลับ", "HOME": "หน้าแรก", "BOOK": "จอง", "BUY": "ซื้อ", "CANCEL": "ยกเลิก", "CONFIRM": "ยืนยัน", "CONTINUE": "ต่อไป", "BUY ON LINE CHAT": "ซื้อผ่านแชท LINE", "CHAT WITH US": "แชทกับเรา", "OPEN GOOGLE MAPS": "เปิด Google Maps", "Bonus tickets work the same as normal tickets.": "ตั๋วแถมสามารถใช้งานได้เหมือนตั๋วปกติ", "Book this class?": "ต้องการจองคลาสนี้หรือไม่?", "Cancel this booking?": "ต้องการยกเลิกการจองนี้หรือไม่?", "YES, CANCEL": "ใช่ ยกเลิก", "Booking for": "จองให้", "CREWAVE STUDIO member": "สมาชิก CREWAVE STUDIO", "Dance": "เต้น", "Vocal": "ร้องเพลง", "Dance group class uses 1 ticket": "คลาสเต้นกลุ่มใช้ตั๋ว 1 ใบ", "Vocal group class uses 2 tickets": "คลาสร้องเพลงกลุ่มใช้ตั๋ว 2 ใบ", "Private class (60 min) uses 5 tickets": "คลาสส่วนตัว (60 นาที) ใช้ตั๋ว 5 ใบ", "HOW TICKETS WORK": "วิธีใช้ตั๋ว", "Special classes (like X-MAS Collab) show the number of tickets on the class card.": "คลาสพิเศษ (เช่น X-MAS Collab) จะแสดงจำนวนตั๋วที่ใช้ไว้บนการ์ดคลาส", "Parents can add each child and book for them. Each child keeps their own tickets.": "ผู้ปกครองสามารถเพิ่มรายชื่อนักเรียนได้หลายคน โดยจำนวนตั๋วจะถูกคำนวณแยกตามแต่ละคน", "New here? Chat with us to join. After you buy tickets, you can book classes here.": "นักเรียนใหม่ กรุณาสมัครผ่านแชท LINE เมื่อซื้อตั๋วแล้ว สามารถจองคลาสได้ที่หน้านี้", "Not registered yet? Chat with us, or look around first.": "ยังไม่ได้สมัคร? สอบถามทางแชท หรือดูข้อมูลก่อนได้", "Type the nickname of the other student (for example, your other child).": "กรุณาพิมพ์ชื่อเล่นของนักเรียนอีกคน", "Private class": "คลาสส่วนตัว", "Single ticket": "ตั๋วเดี่ยว", "This week": "สัปดาห์นี้", "Tickets": "ตั๋ว", "tickets": "ใบ", "Welcome": "ยินดีต้อนรับ", "Welcome to CREWAVE": "ยินดีต้อนรับสู่ CREWAVE", "Period of use: 1 month from purchase": "ระยะเวลาใช้งาน 1 เดือนนับจากวันซื้อ", "10 + 2 bonus · Period of use: 2 months from purchase": "10 แถม 2 · ระยะเวลาใช้งาน 2 เดือนนับจากวันซื้อ", "12 tickets (10 + 2 bonus) · 2 months": "12 ใบ (10 แถม 2) · 2 เดือน"};
-  var TH_RX = [[/^SAVE (\d+)%$/, "ลด $1%"],[/^exp (.+)$/, "หมดอายุ $1"],[/^(\d+) tickets? · (\d+) days$/, "$1 ใบ · $2 วัน"],[/^\+(\d+) tickets?$/, "+$1 ใบ"],[/^(\d+) (tickets?|TICKETS?)$/, "$1 ใบ"],[/^Expires (.+)$/, "หมดอายุ $1"],[/^Hi (.+)$/, "สวัสดี $1"],[/^(.*) · (\d+) \/ (\d+) booked$/, "$1 · จองแล้ว $2/$3"],[/^(Promotion [ABC]) · (\d+) tickets$/, "$1 · $2 ใบ"],[/^(.*) · booked on LINE$/, "$1 · จองผ่าน LINE"],[/^· cancel until (.+)$/, "· ยกเลิกได้ถึง $1"],[/^(.*) · exp (.+)$/, "$1 · หมดอายุ $2"]];
+  var TH = {"BOOK YOUR NEXT CLASS": "จองคลาสถัดไป", "Loading…": "กำลังโหลด…", "10 + 2 bonus": "10 แถม 2", "Included": "รวมแล้ว", "INCLUDED": "รวมแล้ว", "BOOK CLASS": "จองคลาส", "MY BOOKINGS": "การจองของฉัน", "BUY TICKETS": "ซื้อตั๋ว", "PROMOTION": "โปรโมชั่น", "TIMETABLE": "ตารางเรียน", "TEACHERS": "ครูผู้สอน", "HISTORY": "ประวัติ", "NEW STUDENTS": "นักเรียนใหม่", "LOCATION": "ที่ตั้ง", "MEMBER CARD": "บัตรสมาชิก", "WEEKLY SCHEDULE": "ตารางเรียนประจำสัปดาห์", "APPLY NOW FOR AUDITION": "สมัครออดิชั่น", "FOLLOW US": "ติดตามเรา", "1:1 class · 60 min · 5 tickets.": "เรียนตัวต่อตัว 60 นาที ใช้ตั๋ว 5 ใบ",  "ADD STUDENT": "เพิ่มนักเรียน", "Add a student": "เพิ่มนักเรียน", "ASK ON LINE CHAT": "สอบถามข้อมูลเพิ่มเติมทาง LINE", "BACK": "กลับ", "HOME": "หน้าแรก", "BOOK": "จอง", "BUY": "ซื้อ", "CANCEL": "ยกเลิก", "CONFIRM": "ยืนยัน", "CONTINUE": "ต่อไป", "BUY ON LINE CHAT": "ซื้อผ่านแชท LINE", "CHAT WITH US": "แชทกับเรา", "OPEN GOOGLE MAPS": "เปิด Google Maps", "Bonus tickets work the same as normal tickets.": "ตั๋วแถมสามารถใช้งานได้เหมือนตั๋วปกติ", "Book this class?": "ต้องการจองคลาสนี้หรือไม่?", "Cancel this booking?": "ต้องการยกเลิกการจองนี้หรือไม่?", "YES, CANCEL": "ใช่ ยกเลิก", "Booking for": "จองให้", "CREWAVE STUDIO member": "สมาชิก CREWAVE STUDIO", "Dance": "เต้น", "Vocal": "ร้องเพลง", "Dance group class uses 1 ticket": "คลาสเต้นกลุ่มใช้ตั๋ว 1 ใบ", "Vocal group class uses 2 tickets": "คลาสร้องเพลงกลุ่มใช้ตั๋ว 2 ใบ", "Private class (60 min) uses 5 tickets": "คลาสส่วนตัว (60 นาที) ใช้ตั๋ว 5 ใบ", "HOW TICKETS WORK": "วิธีใช้ตั๋ว", "Special classes (like X-MAS Collab) show the number of tickets on the class card.": "คลาสพิเศษ (เช่น X-MAS Collab) จะแสดงจำนวนตั๋วที่ใช้ไว้บนการ์ดคลาส", "Parents can add each child and book for them. Each child keeps their own tickets.": "ผู้ปกครองสามารถเพิ่มรายชื่อนักเรียนได้หลายคน โดยจำนวนตั๋วจะถูกคำนวณแยกตามแต่ละคน", "New here? Chat with us to join. After you buy tickets, you can book classes here.": "นักเรียนใหม่ กรุณาสมัครผ่านแชท LINE เมื่อซื้อตั๋วแล้ว สามารถจองคลาสได้ที่หน้านี้", "Not registered yet? Chat with us, or look around first.": "ยังไม่ได้สมัคร? สอบถามทางแชท หรือดูข้อมูลก่อนได้", "Type the nickname of the other student (for example, your other child).": "กรุณาพิมพ์ชื่อเล่นของนักเรียนอีกคน", "Private class": "คลาสส่วนตัว", "Single ticket": "ตั๋วเดี่ยว", "This week": "สัปดาห์นี้", "Tickets": "ตั๋ว", "tickets": "ใบ", "Welcome": "ยินดีต้อนรับ", "Welcome to CREWAVE": "ยินดีต้อนรับสู่ CREWAVE", "Period of use: 1 month from purchase": "ระยะเวลาใช้งาน 1 เดือนนับจากวันซื้อ", "10 + 2 bonus · Period of use: 2 months from purchase": "10 แถม 2 · ระยะเวลาใช้งาน 2 เดือนนับจากวันซื้อ", "12 tickets (10 + 2 bonus) · 2 months": "12 ใบ (10 แถม 2) · 2 เดือน"};
+  var TH_RX = [[/^SAVE (\d+)%$/, "ลด $1%"],[/^NEW STUDENTS · (\d+)$/, "นักเรียนใหม่ · $1"],[/^exp (.+)$/, "หมดอายุ $1"],[/^(\d+) tickets? · (\d+) days$/, "$1 ใบ · $2 วัน"],[/^\+(\d+) tickets?$/, "+$1 ใบ"],[/^(\d+) (tickets?|TICKETS?)$/, "$1 ใบ"],[/^Expires (.+)$/, "หมดอายุ $1"],[/^Hi (.+)$/, "สวัสดี $1"],[/^(.*) · (\d+) \/ (\d+) booked$/, "$1 · จองแล้ว $2/$3"],[/^(Promotion [ABC]) · (\d+) tickets$/, "$1 · $2 ใบ"],[/^(.*) · booked on LINE$/, "$1 · จองผ่าน LINE"],[/^· cancel until (.+)$/, "· ยกเลิกได้ถึง $1"],[/^(.*) · exp (.+)$/, "$1 · หมดอายุ $2"]];
   function applyLang(root) {
     if (LANG !== 'th' || !root) return;
     Array.prototype.forEach.call(root.querySelectorAll('.th'), function (sp) {
@@ -355,6 +369,7 @@
       '<h1 class="page">' + title + '</h1>';
   }
   function bind() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-reg]'), function (b) { b.onclick = function () { renderRegister(); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) { b.onclick = function () { go(b.getAttribute('data-go')); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (b) { b.onclick = function () { open(LINKS[b.getAttribute('data-open')]); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-chat]'), function (b) { b.onclick = function () { chat(b.getAttribute('data-chat')); }; });
@@ -372,11 +387,119 @@
 
   var NEW_MSG = "Hi CREWAVE! I'm new and I want to join a class. My name is ";
   function guestCard() {
+    var pend = (state.data && state.data.pending) || [];
+    if (pend.length) return '<section class="glass pad" style="display:flex;flex-direction:column;gap:12px" aria-label="Registration">' +
+      '<div class="display" style="font-weight:700;font-size:20px">Thank you!<span class="th">ขอบคุณ</span></div>' +
+      '<div style="font-size:14px"><b class="keep">' + esc(pend.join(', ')) + '</b><br><span>We received your registration.<br>We will tell you on LINE when it is ready.<span class="th">ได้รับข้อมูลลงทะเบียนแล้ว<br>เมื่อลงทะเบียนเสร็จ จะแจ้งให้ทราบทาง LINE</span></span></div>' +
+      '<button class="btn ghost" data-chat="' + esc(NEW_MSG) + '">CHAT WITH US</button></section>';
     return '<section class="glass pad" style="display:flex;flex-direction:column;gap:12px" aria-label="Welcome">' +
       '<div class="display" style="font-weight:700;font-size:20px">Welcome to CREWAVE</div>' +
-      '<div style="font-size:14px">New here? Chat with us to join.<br>After you buy tickets,<br>you can book classes here.<span class="th">นักเรียนใหม่ กรุณาสมัครผ่านแชท LINE<br>เมื่อซื้อตั๋วแล้ว สามารถจองคลาสได้ที่หน้านี้</span></div>' +
-      '<button class="btn" data-chat="' + esc(NEW_MSG) + '">I\'M NEW<span class="th">สมัครเลย</span></button>' +
+      '<div style="font-size:14px">New here? Register first.<br>After you buy tickets,<br>you can book classes here.<span class="th">นักเรียนใหม่ กรุณาลงทะเบียนก่อน<br>เมื่อซื้อตั๋วแล้ว สามารถจองคลาสได้ที่หน้านี้</span></div>' +
+      '<button class="btn" data-reg="1">I\'M NEW<span class="th">สมัครเลย</span></button>' +
       '<button class="btn ghost" id="haveNick">I\'M A STUDENT<span class="th">มีชื่อในระบบแล้ว</span></button></section>';
+  }
+
+  /* ---------- new student registration ---------- */
+  // Sent by POST so names and phone numbers never appear in a link.
+  function post(action, body) {
+    return initP.then(function () {
+      return fetch(CFG.api, { method: 'POST', body: JSON.stringify(Object.assign({ action: action, idToken: liff.getIDToken() || '' }, body || {})) });
+    }).then(function (r) { return r.json(); });
+  }
+  var SOURCES = [['Instagram', 'Instagram'], ['TikTok', 'TikTok'], ['Friend', 'เพื่อนแนะนำ'], ['Walked by', 'เดินผ่าน'], ['Other', 'อื่น ๆ']];
+  function field(id, en, th, val, opt) {
+    opt = opt || {};
+    return '<label for="' + id + '">' + en + '<span class="th">' + th + '</span></label>' +
+      '<input id="' + id + '" type="text" autocomplete="' + (opt.auto || 'off') + '" inputmode="' + (opt.mode || 'text') + '" maxlength="' + (opt.max || 80) + '" placeholder="' + esc(opt.ph || '') + '" value="' + esc(val || '') + '">';
+  }
+  function yearOf(s) { var y = Number(String(s || '').replace(/\D/g, '')) || 0; return y > 2400 ? y - 543 : y; }
+  function isMinor(s) { var y = yearOf(s), t = new Date().getFullYear(); return y > t - 90 && t - y <= 20; }
+  function renderRegister(f, err) {
+    f = f || {};
+    var th = LANG === 'th';
+    document.body.classList.remove('loading');
+    $('app').innerHTML =
+      '<div class="top"><button class="back" id="regBack">' + svg('back', '#fff', 22) + 'BACK</button>' + langBtn() + '</div>' +
+      '<section class="glass pad" style="display:flex;flex-direction:column;gap:12px">' +
+      '<h1 class="display" style="font-size:18px;margin:0">New student<span class="th">ลงทะเบียนนักเรียนใหม่</span></h1>' +
+      field('rName', 'Full name', 'ชื่อ-นามสกุล', f.name, { auto: 'name' }) +
+      field('rNick', 'Nickname', 'ชื่อเล่น', f.nickname, { max: 30 }) +
+      field('rYear', 'Birth year', 'ปีเกิด (พ.ศ.)', f.year, { mode: 'numeric', max: 4, ph: th ? 'เช่น 2550' : 'e.g. 2007' }) +
+      field('rPhone', 'Phone number', 'เบอร์โทรศัพท์', f.phone, { mode: 'tel', auto: 'tel', max: 20 }) +
+      '<div id="rGuard" style="flex-direction:column;gap:12px;display:' + (isMinor(f.year) ? 'flex' : 'none') + '">' + field('rGuardian', "Parent or guardian's phone number", 'เบอร์โทรศัพท์ผู้ปกครอง', f.guardian, { mode: 'tel', max: 20 }) + '</div>' +
+      '<label id="srcL">How did you find us?<span class="th">รู้จักเราจากช่องทางไหน?</span></label>' +
+      '<div role="group" aria-labelledby="srcL" style="display:flex;flex-wrap:wrap;gap:8px">' + SOURCES.map(function (s) {
+        return '<button class="tab src" type="button" data-src="' + s[0] + '" aria-pressed="' + (f.source === s[0]) + '">' + (th ? s[1] : s[0]) + '</button>';
+      }).join('') + '</div>' +
+      field('rIg', 'Instagram (optional)', 'Instagram (ไม่บังคับ)', f.ig, { max: 40, ph: '@' }) +
+      '<label class="agree"><input type="checkbox" id="rOk"' + (f.consent ? ' checked' : '') + '><span>I agree that CREWAVE STUDIO may use this information for registration, classes and contact. If the student is under 20, a parent or guardian also agrees.' +
+      '<span class="th">ยินยอมให้ CREWAVE STUDIO ใช้ข้อมูลนี้เพื่อการลงทะเบียน การเรียน และการติดต่อ กรณีนักเรียนอายุต่ำกว่า 20 ปี ผู้ปกครองได้ให้ความยินยอมแล้ว</span></span></label>' +
+      '<small style="font-size:12px">You can ask us to change or delete it in LINE chat.<span class="th">สามารถแจ้งแก้ไขหรือลบข้อมูลได้ทางแชท LINE</span></small>' +
+      '<p class="err" id="rErr" role="alert" style="white-space:pre-line;margin:0">' + (err ? esc(msgOf(err)) : '') + '</p>' +
+      '<button class="btn" id="regBtn">REGISTER<span class="th">ลงทะเบียน</span></button></section>';
+    applyLang($('app'));
+    var read = function () { return { name: $('rName').value.trim(), nickname: $('rNick').value.trim(), year: $('rYear').value.trim(), phone: $('rPhone').value.trim(), guardian: isMinor($('rYear').value) ? $('rGuardian').value.trim() : '', source: f.source || '', ig: $('rIg').value.trim(), consent: $('rOk').checked }; };
+    $('regBack').onclick = function () { render(); window.scrollTo(0, 0); };
+    $('rYear').oninput = function () { $('rGuard').style.display = isMinor(this.value) ? 'flex' : 'none'; };
+    Array.prototype.forEach.call(document.querySelectorAll('.src'), function (b) { b.onclick = function () {
+      f.source = b.getAttribute('data-src');
+      Array.prototype.forEach.call(document.querySelectorAll('.src'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    }; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.onclick = function () { var keep = read(); LANG = b.getAttribute('data-lang'); LANG_SET = true; try { localStorage.setItem('cw_lang', LANG); } catch (e) {} document.documentElement.lang = LANG; renderRegister(keep); }; });
+    $('regBtn').onclick = function () {
+      var b = this, v = read(), t = new Date().getFullYear(), y = yearOf(v.year), digits = function (s) { return s.replace(/\D/g, '').length; };
+      var bad = !v.name || !v.nickname ? 'REG_NAME' : y < t - 90 || y > t - 3 ? 'REG_YEAR' : digits(v.phone) < 9 ? 'REG_PHONE' : isMinor(v.year) && digits(v.guardian) < 9 ? 'REG_GUARDIAN' : !v.source ? 'REG_SOURCE' : !v.consent ? 'REG_CONSENT' : '';
+      if (bad) { $('rErr').textContent = msgOf(bad); return; }
+      b.disabled = true; $('rErr').textContent = '';
+      post('register', v).then(function (j) {
+        b.disabled = false;
+        if (!j.ok) { $('rErr').textContent = msgOf(j.error); return; }
+        state.data.pending = j.pending; if (!state.data.linked) state.guest = true;
+        state.view = 'home'; render(); window.scrollTo(0, 0);
+        if (state.data.linked) toast('Registration sent\nส่งข้อมูลลงทะเบียนแล้ว');
+      }).catch(function () { b.disabled = false; $('rErr').textContent = msgOf('NET'); });
+    };
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- approval page: only DOS gets data from the server ---------- */
+  function viewApps() {
+    var a = state.apps, h = header('NEW STUDENTS');
+    if (!a) { post('applications').then(function (j) { state.apps = j.ok ? j.apps : []; state.appsErr = j.ok ? '' : j.error; if (state.view === 'apps') render(); }).catch(function () { state.apps = []; state.appsErr = 'NET'; render(); }); return h + '<section class="card"><span>Loading…</span></section>'; }
+    if (state.appsErr) return h + '<section class="card"><span>' + esc(msgOf(state.appsErr)) + '</span></section>';
+    if (!a.length) return h + '<section class="card"><span>No new requests.<span class="th">ไม่มีคำขอใหม่</span></span></section>';
+    var line = function (en, th, v) { return v ? '<div class="row"><span class="meta">' + en + '<span class="th">' + th + '</span></span><span class="keep" style="text-align:right">' + esc(v) + '</span></div>' : ''; };
+    return h + a.map(function (x, i) {
+      return '<section class="card"><div class="row"><span class="title keep">' + esc(x.nickname) + '</span><span class="meta keep">' + esc(x.at) + '</span></div>' +
+        line('Name', 'ชื่อ', x.name) + line('Birth year', 'ปีเกิด', x.year + ' (' + x.age + ')') + line('Phone', 'โทร', x.phone) + line('Guardian', 'ผู้ปกครอง', x.guardian) +
+        line('Found us', 'รู้จักจาก', x.source) + line('Instagram', 'Instagram', x.ig) + line('LINE', 'LINE', x.lineName) +
+        (x.same.length ? '<div class="note" style="flex-direction:column;align-items:flex-start;text-align:left"><b>Same nickname already exists<span class="th">มีชื่อเล่นนี้อยู่แล้ว</span></b><span class="keep">' + x.same.map(esc).join('<br>') + '</span></div>' : '') +
+        '<label for="ap' + i + '">Nickname to register<span class="th">ชื่อเล่นที่จะลงทะเบียน</span></label><input type="text" id="ap' + i + '" maxlength="34" value="' + esc(x.suggest) + '">' +
+        '<button class="btn" data-approve="' + i + '">APPROVE<span class="th">อนุมัติ</span></button><button class="btn ghost" data-decline="' + i + '">DECLINE<span class="th">ไม่อนุมัติ</span></button></section>';
+    }).join('');
+  }
+  function bindApps() {
+    var ask = function (x, nick, ok) {
+      $('sheet').innerHTML = '<h2 class="display" id="sheetTitle" style="font-size:18px;margin:0">' + (ok ? 'Approve this student?<span class="th">อนุมัตินักเรียนคนนี้?</span>' : 'Decline this request?<span class="th">ไม่อนุมัติคำขอนี้?</span>') + '</h2>' +
+        '<div class="box"><span class="keep">' + esc(x.name) + '</span><b class="keep">' + esc(ok ? nick : x.nickname) + '</b></div>' +
+        '<span style="font-size:12px;color:#6E5338">' + (ok ? 'A welcome message is sent on LINE.<span class="th">ระบบจะส่งข้อความต้อนรับทาง LINE</span>' : 'No message is sent to the student.<span class="th">ระบบจะไม่ส่งข้อความถึงนักเรียน</span>') + '</span>' +
+        '<button class="btn" id="okBtn">CONFIRM</button><button class="btn ghost" id="noBtn">BACK</button>';
+      applyLang($('sheet')); $('sheetBg').classList.add('on'); $('noBtn').onclick = closeSheet;
+      $('okBtn').onclick = function () {
+        this.disabled = true;
+        post(ok ? 'approve' : 'decline', { id: x.id, nickname: nick }).then(function (j) {
+          closeSheet();
+          if (!j.ok) { toast(msgOf(j.error)); if (j.error === 'REG_GONE') { state.apps = null; render(); } return; }
+          state.apps = state.apps.filter(function (y) { return y.id !== x.id; }); state.data.apps = state.apps.length; render();
+          toast(ok ? 'Registered ' + j.nickname + ' (' + j.id + ')\nลงทะเบียน ' + j.nickname + ' (' + j.id + ') แล้ว' : 'Declined\nไม่อนุมัติแล้ว');
+        }).catch(function () { closeSheet(); state.apps = null; render(); toast(MSG.NET); });
+      };
+    };
+    ['approve', 'decline'].forEach(function (k) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-' + k + ']'), function (b) { b.onclick = function () {
+        var i = b.getAttribute('data-' + k), nick = $('ap' + i).value.trim(); if (k === 'approve' && !nick) { toast(msgOf('EMPTY')); return; } ask(state.apps[i], nick, k === 'approve');
+      }; });
+    });
   }
 
   function switcher(d) {
@@ -406,6 +529,7 @@
     return '' +
       '<div class="top"><div class="logo"><b>CREWAVE</b><small>STUDIO</small></div>' +
       '<div style="display:flex;gap:8px;align-items:center">' + langBtn() + '<button class="iconbtn" data-go="member" aria-label="My member card">' + svg('user', '#fff', 24) + '</button></div></div>' +
+      (d.apps ? '<button class="btn dark" data-go="apps">NEW STUDENTS · ' + Number(d.apps) + '</button>' : '') +
       switcher(d) +
       (d.guest ? guestCard() :
       '<section class="glass pad" style="display:flex;flex-direction:column;gap:14px" aria-label="Your tickets">' +
@@ -450,7 +574,7 @@
       h += '<div class="note">Full<span class="th">คลาสเต็ม</span></div>';
     } else if (state.data.guest) {
       h += '<div class="note">Join the studio to book<span class="th">กรุณาสมัครก่อนจอง</span></div>' +
-        '<button class="btn" data-chat="' + esc(NEW_MSG) + '">I\'M NEW<span class="th">สมัครเลย</span></button>';
+        '<button class="btn" data-reg="1">I\'M NEW<span class="th">สมัครเลย</span></button>';
     } else if ((Number(state.data.tickets) || 0) < c.tickets) {
       h += '<div class="note">Insufficient ticket(s)<span class="th">ตั๋วไม่เพียงพอ</span></div>' +
         '<button class="btn" data-go="buy">BUY TICKETS<span class="th">ซื้อตั๋ว</span></button>';
@@ -607,15 +731,16 @@
       '<button class="btn" id="linkBtn">' + (adding ? 'ADD STUDENT' : 'CONTINUE') + '</button>' +
       (askChat ? '<button class="btn ghost" id="askBtn">SEND TO STUDIO IN CHAT<span class="th">ส่งให้สตูดิโอทางแชท</span></button>' : '') +
       '</section>' +
-      (adding ? '' : '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span class="display" style="font-weight:700;font-size:14px">NEW STUDENT?<span class="th">นักเรียนใหม่</span></span>' +
-        '<span style="font-size:13px">Not registered yet?<br>Register via chat, or look around first.<span class="th">ยังไม่ได้ลงทะเบียนใช่ไหม?<br>ลงทะเบียนทางแชท หรือดูข้อมูลอื่น ๆ ก่อน</span></span>' +
+      (adding ? '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span style="font-size:13px">Not registered at the studio yet?<span class="th">ยังไม่ได้ลงทะเบียนกับสตูดิโอ?</span></span><button class="btn ghost" id="sibBtn">REGISTER NEW STUDENT<span class="th">ลงทะเบียนนักเรียนใหม่</span></button></section>' : '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span class="display" style="font-weight:700;font-size:14px">NEW STUDENT?<span class="th">นักเรียนใหม่</span></span>' +
+        '<span style="font-size:13px">Not registered yet?<br>Register here, or look around first.<span class="th">ยังไม่ได้ลงทะเบียนใช่ไหม?<br>ลงทะเบียนที่นี่ หรือดูข้อมูลอื่น ๆ ก่อน</span></span>' +
         '<button class="btn" id="newBtn">I\'M NEW<span class="th">สมัครเลย</span></button>' +
         '<button class="btn ghost" id="lookBtn">JUST LOOK AROUND<span class="th">ดูข้อมูล</span></button></section>') + '</div>';
     applyLang($('app'));
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.onclick = function () { setLang(b.getAttribute('data-lang')); if (!state.data || !state.data.linked) renderLink(err, adding, fromGuest, { nick: $('nick').value, real: $('real') ? $('real').value : '' }); }; });
+    if (adding) $('sibBtn').onclick = function () { renderRegister(); };
     if (adding || fromGuest) $('linkBack').onclick = function () { render(); };
     if (!adding) {
-      $('newBtn').onclick = function () { chat(NEW_MSG); };
+      $('newBtn').onclick = function () { renderRegister(); };
       $('lookBtn').onclick = function () { state.guest = true; try { localStorage.setItem('cw_guest', '1'); } catch (e) {} state.view = 'home'; render(); prefetch(); };
     }
     if (askChat) $('askBtn').onclick = function () {
@@ -638,6 +763,7 @@
     document.body.classList.remove('loading');
     document.body.setAttribute('data-view', state.view);
     var d = state.data;
+    if (!d.linked && (d.pending || []).length) state.guest = true;
     if (!d.linked && !state.guest) { renderLink(d.error); return; }
     d.guest = !d.linked;
     if (d.guest) { d.classes = d.classes || []; d.tickets = 0; d.nickname = 'Guest'; }
@@ -653,9 +779,11 @@
     else if (v === 'schedule') html = viewSchedule(d);
     else if (v === 'location') html = viewLocation();
     else if (v === 'member') html = viewMember(d);
+    else if (v === 'apps') html = viewApps();
     else html = viewHome(d);
     $('app').innerHTML = html;
     bind();
+    if (v === 'apps' && state.apps) bindApps();
     applyLang($('app'));
   }
 
