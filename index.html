@@ -732,7 +732,7 @@
       '</section>' +
       (adding ? '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span style="font-size:13px">Not registered at the studio yet?<span class="th">ยังไม่ได้ลงทะเบียนกับสตูดิโอ?</span></span><button class="btn ghost" id="sibBtn">REGISTER NEW STUDENT<span class="th">ลงทะเบียนนักเรียนใหม่</span></button></section>' : '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span class="display" style="font-weight:700;font-size:14px">NEW STUDENT?<span class="th">นักเรียนใหม่</span></span>' +
         '<span style="font-size:13px">Not registered yet?<br>Look around first.<br>You can register when you buy tickets.<span class="th">ยังไม่ได้ลงทะเบียนใช่ไหม?<br>ดูข้อมูลก่อนได้ แล้วลงทะเบียนตอนซื้อตั๋ว</span></span>' +
-        '<button class="btn" id="newBtn">I\'M NEW<span class="th">เริ่มเลย</span></button></section>') + '</div>';
+        '<button class="btn" id="newBtn">I\'M NEW<span class="th">สมัครเลย</span></button></section>') + '</div>';
     applyLang($('app'));
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.onclick = function () { setLang(b.getAttribute('data-lang')); if (!state.data || !state.data.linked) renderLink(err, adding, fromGuest, { nick: $('nick').value, real: $('real') ? $('real').value : '' }); }; });
     if (adding) $('sibBtn').onclick = function () { renderRegister(); };
