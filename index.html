@@ -176,6 +176,9 @@
   #toast { white-space: pre-line; }
 
   .agree { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; font-weight: 400; line-height: 1.5; }
+  .plink { background: none; border: 0; padding: 6px 0; min-height: 44px; align-self: flex-start; font: 600 14px Prompt, sans-serif; color: #7A2400; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .notice { max-height: 56vh; overflow-y: auto; -webkit-overflow-scrolling: touch; font-size: 14px; line-height: 1.6; }
+  .notice h3 { font-size: 14px; font-weight: 600; margin: 0 0 2px; } .notice p { margin: 0 0 14px; }
   .agree input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: #F04B00; }
   .rules { margin: 4px 6px 0; padding-left: 18px; font-size: 12.5px; line-height: 1.55; text-align: left; display: flex; flex-direction: column; gap: 9px; }
   .note, .msg, .err, .card p, .glass p { text-wrap: balance; }
@@ -238,7 +241,7 @@
     REG_YEAR: 'Please check your birth year.\nกรุณาตรวจสอบปีเกิด',
     REG_PHONE: 'Please check your phone number.\nกรุณาตรวจสอบเบอร์โทรศัพท์',
     REG_FULLNAME: 'Please type your full name.\nกรุณากรอกชื่อ-นามสกุล',
-    REG_SOURCE: 'Please choose how you found us.\nกรุณาเลือกช่องทางที่รู้จักเรา',
+    REG_GUARDIAN: 'A parent or guardian must agree. Please tick the box.\nต้องได้รับความยินยอมจากผู้ปกครอง กรุณาทำเครื่องหมาย',
     REG_CONSENT: 'Please tick the box to agree.\nกรุณาทำเครื่องหมายเพื่อให้ความยินยอม',
     REG_MANY: 'Too many registrations today. Please chat with us.\nวันนี้ลงทะเบียนครบจำนวนแล้ว กรุณาติดต่อทางแชท',
     REG_EXISTS: 'You are already registered.\nPlease go back and type your nickname.\nมีข้อมูลของคุณในระบบแล้ว\nกรุณากลับไปพิมพ์ชื่อเล่นเพื่อเชื่อมบัญชี',
@@ -407,11 +410,48 @@
       '<input id="' + id + '" type="text" autocomplete="' + (opt.auto || 'off') + '" inputmode="' + (opt.mode || 'text') + '" maxlength="' + (opt.max || 80) + '" placeholder="' + esc(opt.ph || '') + '" value="' + esc(val || '') + '">';
   }
   function yearOf(s) { var y = Number(String(s || '').replace(/\D/g, '')) || 0; return y > 2400 ? y - 543 : y; }
-  function agreeBox(on) {
-    return '<label class="agree"><input type="checkbox" id="rOk"' + (on ? ' checked' : '') + '><span>I agree that CREWAVE STUDIO may use this information for registration, classes and contact.' +
-      '<span class="th">ยินยอมให้ CREWAVE STUDIO ใช้ข้อมูลนี้เพื่อการลงทะเบียน การเรียน และการติดต่อ</span></span></label>' +
-      '<small style="font-size:12px">You can ask us to change or delete it in LINE chat.<span class="th">สามารถแจ้งแก้ไขหรือลบข้อมูลได้ทางแชท LINE</span></small>';
+  /* ---------- privacy notice (PDPA): draft, to be checked by a lawyer ---------- */
+  var NOTICE_VER = '2027-01-02 draft';
+  var NOTICE = [
+    ['Who we are', 'เราคือใคร', 'CREWAVE CO.,LTD (CREWAVE STUDIO), 219/1 Asoke Towers, FL 1, Room A, Sukhumvit 21, Bangkok 10110. You can reach us in this LINE chat.', 'CREWAVE CO.,LTD (CREWAVE STUDIO) 219/1 อาคารอโศกทาวเวอร์ส ชั้น 1 ห้อง A ถนนสุขุมวิท 21 กรุงเทพฯ 10110 ติดต่อเราได้ทางแชท LINE นี้'],
+    ['What we collect', 'ข้อมูลที่เราเก็บ', 'Required: full name, nickname, birth year and phone number. Without these we cannot register you.<br>Optional: how you found us and Instagram.<br>From LINE: your LINE ID and display name.<br>When you use our service: bookings, classes, ticket purchases and payment slips.', 'จำเป็น: ชื่อ-นามสกุล ชื่อเล่น ปีเกิด และเบอร์โทรศัพท์ หากไม่ให้ข้อมูลส่วนนี้ เราจะไม่สามารถลงทะเบียนให้ได้<br>ไม่บังคับ: ช่องทางที่รู้จักเรา และ Instagram<br>จาก LINE: LINE ID และชื่อที่แสดงใน LINE<br>เมื่อใช้บริการ: การจอง การเข้าเรียน การซื้อตั๋ว และหลักฐานการโอนเงิน'],
+    ['Why we use it', 'เราใช้ข้อมูลเพื่ออะไร', 'To register you, manage tickets, bookings and payments, and send class notices on LINE. We use the birth year to check if a parent or guardian is needed. We send news and promotions only if you choose them.', 'เพื่อลงทะเบียน จัดการตั๋ว การจอง และการชำระเงิน และส่งข้อความเกี่ยวกับคลาสทาง LINE เราใช้ปีเกิดเพื่อตรวจสอบว่าต้องมีผู้ปกครองหรือไม่ และจะส่งข่าวสารหรือโปรโมชั่นเฉพาะเมื่อคุณเลือกรับเท่านั้น'],
+    ['Who can see it', 'ใครเห็นข้อมูลได้บ้าง', 'Studio staff and teachers who need it for their work. We use LINE and Google to run this service, so data may be kept on servers outside Thailand. We do not sell your data.', 'เจ้าหน้าที่สตูดิโอและครูผู้สอนที่จำเป็นต้องใช้ข้อมูลในการทำงาน เราใช้ระบบของ LINE และ Google ข้อมูลจึงอาจถูกเก็บในเซิร์ฟเวอร์นอกประเทศไทย เราไม่ขายข้อมูลของคุณ'],
+    ['How long we keep it', 'เก็บข้อมูลนานแค่ไหน', 'While you are a student and up to 2 years after your last class. Payment records are kept as long as the law requires.', 'ตลอดเวลาที่เป็นนักเรียน และไม่เกิน 2 ปีหลังจากเรียนคลาสสุดท้าย ส่วนเอกสารการชำระเงินจะเก็บตามระยะเวลาที่กฎหมายกำหนด'],
+    ['Your rights', 'สิทธิของคุณ', 'You can ask to see, copy, correct or delete your data, object to or limit its use, and withdraw your consent at any time. Send us a message in LINE chat. You can also complain to the Personal Data Protection Committee (PDPC).', 'คุณสามารถขอดู ขอสำเนา แก้ไข หรือลบข้อมูล คัดค้านหรือจำกัดการใช้ข้อมูล และถอนความยินยอมได้ทุกเมื่อ โดยแจ้งทางแชท LINE นอกจากนี้ยังสามารถร้องเรียนต่อคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (PDPC) ได้'],
+    ['Students under 20', 'นักเรียนอายุต่ำกว่า 20 ปี', 'A parent or guardian must agree. For a child of 10 or younger, the parent or guardian registers the child.', 'ต้องได้รับความยินยอมจากผู้ปกครอง สำหรับเด็กอายุไม่เกิน 10 ปี ผู้ปกครองต้องเป็นผู้ลงทะเบียนให้']
+  ];
+  function noticeSheet() {
+    var th = LANG === 'th';
+    $('sheet').innerHTML = '<h2 class="display" id="sheetTitle" style="font-size:18px;margin:0">' + (th ? 'ประกาศความเป็นส่วนตัว' : 'Privacy notice') + '</h2>' +
+      '<div class="notice" tabindex="0">' + NOTICE.map(function (n) { return '<h3>' + n[th ? 1 : 0] + '</h3><p>' + n[th ? 3 : 2] + '</p>'; }).join('') + '</div>' +
+      '<button class="btn" id="noBtn">' + (th ? 'ปิด' : 'CLOSE') + '</button>';
+    $('sheetBg').classList.add('on'); $('noBtn').onclick = closeSheet;
   }
+  // 'child': a parent registers. 'minor': a parent must have agreed. Only the year is known, so the limit years are included.
+  function ageBand(age) { return age === '' || age == null || isNaN(age) ? '' : age <= 10 ? 'child' : age <= 20 ? 'minor' : 'adult'; }
+  function bandOfYear(y) { y = yearOf(y); var t = new Date().getFullYear(); return y > t - 90 && y <= t ? ageBand(t - y) : ''; }
+  function tick(id, on, en, th) { return '<label class="agree"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '><span>' + en + '<span class="th">' + th + '</span></span></label>'; }
+  function agreeBox(f) {
+    return '<button type="button" class="plink" id="noticeBtn">Privacy notice<span class="th">ประกาศความเป็นส่วนตัว</span></button>' +
+      tick('rOk', f.consent, 'I have read the privacy notice and agree to the use of my information.', 'อ่านประกาศความเป็นส่วนตัวแล้ว และยินยอมให้ใช้ข้อมูลตามที่แจ้งไว้') +
+      '<div id="gBox"></div>' +
+      tick('rNews', f.news, 'Send me news and promotions on LINE. (optional)', 'รับข่าวสารและโปรโมชั่นทาง LINE (ไม่บังคับ)');
+  }
+  function bindAgree(f, band) {
+    $('noticeBtn').onclick = noticeSheet;
+    var last = null, draw = function () {
+      var b = band(); if (b === last) return;
+      var on = last === null ? f.guardian : false; last = b;
+      $('gBox').innerHTML = b === 'child' ? tick('rGuard', on, 'I am the parent or guardian of this student, and I agree.', 'ฉันเป็นผู้ปกครองของนักเรียนคนนี้ และให้ความยินยอม')
+        : b === 'minor' ? tick('rGuard', on, 'I am the parent or guardian, or my parent or guardian has agreed.', 'ฉันเป็นผู้ปกครอง หรือผู้ปกครองของฉันให้ความยินยอมแล้ว') : '';
+      $('gBox').style.display = $('gBox').innerHTML ? '' : 'none';
+      applyLang($('gBox'));
+    };
+    if ($('rYear')) $('rYear').addEventListener('input', draw);
+    draw();
+  }
+  function agreed() { return { consent: $('rOk').checked, news: $('rNews').checked, guardian: $('rGuard') ? $('rGuard').checked : false, notice: NOTICE_VER }; }
   /* ---------- a student already in the sheet fills in only what is empty ---------- */
   function profileCard(d) {
     return (d.missing || []).length ? '<section class="glass pad" style="display:flex;flex-direction:column;gap:10px"><span class="display" style="font-weight:700;font-size:14px">COMPLETE YOUR PROFILE<span class="th">กรอกข้อมูลให้ครบ</span></span>' +
@@ -429,16 +469,17 @@
       (has('year') ? field('rYear', 'Birth year', 'ปีเกิด (พ.ศ.)', f.year, { mode: 'numeric', max: 4, ph: th ? 'เช่น 2550' : 'e.g. 2007' }) : '') +
       (has('phone') ? field('rPhone', 'Phone number', 'เบอร์โทรศัพท์', f.phone, { mode: 'tel', auto: 'tel', max: 20 }) : '') +
       (has('ig') ? field('rIg', 'Instagram (optional)', 'Instagram (ไม่บังคับ)', f.ig, { max: 40, ph: '@' }) : '') +
-      agreeBox(f.consent) + '<p class="err" id="rErr" role="alert" style="white-space:pre-line;margin:0"></p>' +
+      agreeBox(f) + '<p class="err" id="rErr" role="alert" style="white-space:pre-line;margin:0"></p>' +
       '<button class="btn" id="regBtn">SAVE<span class="th">บันทึก</span></button><button class="btn ghost" id="laterBtn">LATER<span class="th">ไว้ภายหลัง</span></button></section>';
     applyLang($('app'));
     var val = function (id) { return $(id) ? $(id).value.trim() : ''; };
-    var read = function () { return { name: val('rName'), year: val('rYear'), phone: val('rPhone'), ig: val('rIg'), consent: $('rOk').checked }; };
+    var read = function () { return Object.assign({ name: val('rName'), year: val('rYear'), phone: val('rPhone'), ig: val('rIg') }, agreed()); };
+    bindAgree(f, function () { return $('rYear') ? bandOfYear($('rYear').value) : ageBand(d.age); });
     $('regBack').onclick = $('laterBtn').onclick = function () { render(); window.scrollTo(0, 0); };
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.onclick = function () { var keep = read(); useLang(b.getAttribute('data-lang')); renderProfile(keep); }; });
     $('regBtn').onclick = function () {
       var b = this, v = read(), t = new Date().getFullYear(), y = yearOf(v.year);
-      var bad = has('name') && !v.name ? 'REG_FULLNAME' : has('year') && (y < t - 90 || y > t - 3) ? 'REG_YEAR' : has('phone') && v.phone.replace(/\D/g, '').length < 9 ? 'REG_PHONE' : !v.consent ? 'REG_CONSENT' : '';
+      var bad = has('name') && !v.name ? 'REG_FULLNAME' : has('year') && (y < t - 90 || y > t - 3) ? 'REG_YEAR' : has('phone') && v.phone.replace(/\D/g, '').length < 9 ? 'REG_PHONE' : !v.consent ? 'REG_CONSENT' : $('rGuard') && !v.guardian ? 'REG_GUARDIAN' : '';
       if (bad) { $('rErr').textContent = msgOf(bad); return; }
       b.disabled = true; $('rErr').textContent = ''; v.nick = d.nickname;
       post('profile', v).then(function (j) {
@@ -464,27 +505,28 @@
       field('rNick', 'Nickname', 'ชื่อเล่น', f.nickname, { max: 30 }) +
       field('rYear', 'Birth year', 'ปีเกิด (พ.ศ.)', f.year, { mode: 'numeric', max: 4, ph: th ? 'เช่น 2550' : 'e.g. 2007' }) +
       field('rPhone', 'Phone number', 'เบอร์โทรศัพท์', f.phone, { mode: 'tel', auto: 'tel', max: 20 }) +
-      '<label id="srcL">How did you find us?<span class="th">รู้จักเราจากช่องทางไหน?</span></label>' +
+      '<label id="srcL">How did you find us? (optional)<span class="th">รู้จักเราจากช่องทางไหน? (ไม่บังคับ)</span></label>' +
       '<div role="group" aria-labelledby="srcL" style="display:flex;flex-wrap:wrap;gap:8px">' + SOURCES.map(function (s) {
         return '<button class="tab src" type="button" data-src="' + s[0] + '" aria-pressed="' + (f.source === s[0]) + '">' + (th ? s[1] : s[0]) + '</button>';
       }).join('') + '</div>' +
       field('rIg', 'Instagram (optional)', 'Instagram (ไม่บังคับ)', f.ig, { max: 40, ph: '@' }) +
-      agreeBox(f.consent) +
+      agreeBox(f) +
       '<p class="err" id="rErr" role="alert" style="white-space:pre-line;margin:0">' + (err ? esc(msgOf(err)) : '') + '</p>' +
       '<button class="btn" id="regBtn">REGISTER<span class="th">ลงทะเบียน</span></button>' +
       (f.next ? '<button class="btn ghost" id="regHave">I\'M A STUDENT<span class="th">มีชื่อในระบบแล้ว</span></button>' : '') + '</section>';
     applyLang($('app'));
     if (f.next) $('regHave').onclick = function () { renderLink('', false, true); };
-    var read = function () { return { name: $('rName').value.trim(), nickname: $('rNick').value.trim(), year: $('rYear').value.trim(), phone: $('rPhone').value.trim(), source: f.source || '', ig: $('rIg').value.trim(), consent: $('rOk').checked }; };
+    var read = function () { return Object.assign({ name: $('rName').value.trim(), nickname: $('rNick').value.trim(), year: $('rYear').value.trim(), phone: $('rPhone').value.trim(), source: f.source || '', ig: $('rIg').value.trim() }, agreed()); };
+    bindAgree(f, function () { return bandOfYear($('rYear').value); });
     $('regBack').onclick = function () { render(); window.scrollTo(0, 0); };
     Array.prototype.forEach.call(document.querySelectorAll('.src'), function (b) { b.onclick = function () {
-      f.source = b.getAttribute('data-src');
-      Array.prototype.forEach.call(document.querySelectorAll('.src'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      var pick = b.getAttribute('data-src'); f.source = f.source === pick ? '' : pick;
+      Array.prototype.forEach.call(document.querySelectorAll('.src'), function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-src') === f.source)); });
     }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.onclick = function () { var keep = read(); keep.next = f.next; useLang(b.getAttribute('data-lang')); renderRegister(keep); }; });
     $('regBtn').onclick = function () {
       var b = this, v = read(), t = new Date().getFullYear(), y = yearOf(v.year), digits = function (s) { return s.replace(/\D/g, '').length; };
-      var bad = !v.name || !v.nickname ? 'REG_NAME' : y < t - 90 || y > t - 3 ? 'REG_YEAR' : digits(v.phone) < 9 ? 'REG_PHONE' : !v.source ? 'REG_SOURCE' : !v.consent ? 'REG_CONSENT' : '';
+      var bad = !v.name || !v.nickname ? 'REG_NAME' : y < t - 90 || y > t - 3 ? 'REG_YEAR' : digits(v.phone) < 9 ? 'REG_PHONE' : !v.consent ? 'REG_CONSENT' : $('rGuard') && !v.guardian ? 'REG_GUARDIAN' : '';
       if (bad) { $('rErr').textContent = msgOf(bad); return; }
       b.disabled = true; $('rErr').textContent = '';
       post('register', v).then(function (j) {
